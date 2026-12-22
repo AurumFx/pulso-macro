@@ -44,7 +44,7 @@ def _bajar(url, cuerpo=None):
         try:
             r = requests.request("POST" if cuerpo else "GET", url, json=cuerpo, timeout=(20, 120), headers={"User-Agent": "pulso-macro/1.0 (+https://github.com/AurumFx/pulso-macro)"})
             if r.status_code == 429:
-                time.sleep(95)
+                time.sleep(min(int(r.headers.get("Retry-After") or 100), 180) + 5)
                 continue
             r.raise_for_status()
             return r
@@ -120,24 +120,27 @@ class Mercado:
             return g.mean(), g.size()
         return self._una("brent", f)
 
-    def luz(self, zona):
-        tramos = {"DE": [("Elspotprices", "DE", "2000-01-01", "2025-10-01")],
-                  "SE3": [("Elspotprices", "SE", "2000-01-01", "2011-01-01"), ("Elspotprices", "SYSTEM", "2010-01-01", "2011-11-01"),
-                          ("Elspotprices", "SE3", "2011-11-01", "2025-10-01")]}[zona] + [("DayAheadPrices", zona, "2025-10-01", None)]
+    def _luz_cruda(self, base):
+        """Precio horario de todas las zonas en una sola petición: la fuente limita cuántas se hacen."""
+        ct, cp = ("HourUTC", "SpotPriceEUR") if base == "Elspotprices" else ("TimeUTC", "DayAheadPriceEUR")
+        rango = {"start": "2000-01-01", "end": "2025-10-01"} if base == "Elspotprices" else {"start": "2025-10-01"}
+        zonas = ["DE", "SE", "SYSTEM", "SE3"] if base == "Elspotprices" else ["DE", "SE3"]
 
         def f():
-            partes = []
-            for base, area, ini, fin in tramos:
-                ct, cp = ("HourUTC", "SpotPriceEUR") if base == "Elspotprices" else ("TimeUTC", "DayAheadPriceEUR")
-                q = {"start": ini, "filter": json.dumps({"PriceArea": [area]}), "columns": f"{ct},{cp}", "limit": 0, **({"end": fin} if fin else {})}
-                r = pd.DataFrame(_bajar(f"https://api.energidataservice.dk/dataset/{base}?" + urllib.parse.urlencode(q)).json()["records"]).dropna()
-                s = pd.Series(r[cp].astype(float).values, index=pd.to_datetime(r[ct]) + pd.Timedelta(hours=1))
-                partes.append(s[(s.index >= ini) & (s.index < (fin or "2100"))])
-            h = pd.concat(partes).sort_index()
-            h = h[~h.index.duplicated(keep="last")]
-            g = h.groupby(h.index.to_period("M"))
-            return g.mean().clip(lower=1.0), pd.Series(h.index.normalize(), index=h.index).groupby(h.index.to_period("M")).nunique()
-        return self._una("luz" + zona, f)
+            q = {**rango, "filter": json.dumps({"PriceArea": zonas}), "columns": f"{ct},PriceArea,{cp}", "limit": 0}
+            r = pd.DataFrame(_bajar(f"https://api.energidataservice.dk/dataset/{base}?" + urllib.parse.urlencode(q)).json()["records"]).dropna()
+            r["t"] = pd.to_datetime(r[ct]) + pd.Timedelta(hours=1)
+            return {z: g.set_index("t")[cp].astype(float).sort_index() for z, g in r.groupby("PriceArea")}
+        return self._una("luz" + base, f)
+
+    def luz(self, zona):
+        a, b = self._luz_cruda("Elspotprices"), self._luz_cruda("DayAheadPrices")
+        # la zona SE3 existe desde noviembre de 2011; antes, Suecia entera y el precio del sistema nórdico
+        tramos = [(a["DE"], None, "2025-10-01")] if zona == "DE" else [(a["SE"], None, "2011-01-01"), (a["SYSTEM"], "2010-01-01", "2011-11-01"), (a["SE3"], "2011-11-01", "2025-10-01")]
+        h = pd.concat([s[(s.index >= (i or "1990")) & (s.index < f)] for s, i, f in tramos] + [b[zona][b[zona].index >= "2025-10-01"]]).sort_index(kind="stable")
+        h = h[~h.index.duplicated(keep="last")]
+        g = h.groupby(h.index.to_period("M"))
+        return g.mean().clip(lower=1.0), pd.Series(h.index.normalize(), index=h.index).groupby(h.index.to_period("M")).nunique()
 
     def __call__(self, nombre):
         """Devuelve la señal (nivel mensual) y si cada mes está completo."""
