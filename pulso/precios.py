@@ -40,16 +40,16 @@ MODELOS = {
 
 # ---------------------------------------------------------------- descargas
 def _bajar(url, cuerpo=None):
-    for intento in range(5):
+    for intento in range(4):
         try:
-            r = requests.request("POST" if cuerpo else "GET", url, json=cuerpo, timeout=300, headers={"User-Agent": "pulso-macro/1.0 (+https://github.com/AurumFx/pulso-macro)"})
+            r = requests.request("POST" if cuerpo else "GET", url, json=cuerpo, timeout=(20, 120), headers={"User-Agent": "pulso-macro/1.0 (+https://github.com/AurumFx/pulso-macro)"})
             if r.status_code == 429:
                 time.sleep(95)
                 continue
             r.raise_for_status()
             return r
         except requests.RequestException:
-            if intento == 4:
+            if intento == 3:
                 raise
             time.sleep(5 * (intento + 1))
     raise RuntimeError(f"La fuente limita las peticiones: {url[:80]}")
@@ -86,7 +86,12 @@ class Mercado:
 
     def _una(self, k, f):
         if k not in self.c:
-            self.c[k] = f()
+            try:
+                self.c[k] = f()
+            except Exception as e:  # si una fuente cae, no se vuelve a esperar por ella en cada serie
+                self.c[k] = e
+        if isinstance(self.c[k], Exception):
+            raise self.c[k]
         return self.c[k]
 
     def divisas(self):
@@ -279,13 +284,14 @@ def main():
     ap.add_argument("--ver", action="store_true")
     ap.add_argument("--validar", action="store_true")
     a = ap.parse_args()
-    mk, indices, est, hoy = Mercado(), {}, {}, {}
+    mk, indices, est, hoy, fallos = Mercado(), {}, {}, {}, []
     for k, (nombre, fuente, senales) in MODELOS.items():
         try:
             s = oficial(*fuente)
             D = tabla(s, [mk(x) for x in senales])
         except Exception as e:  # una fuente caída no debe parar a las demás
-            print(f"{nombre}: la fuente no responde ({type(e).__name__})")
+            print(f"{nombre}: la fuente no responde ({type(e).__name__}: {str(e)[:120]})", flush=True)
+            fallos.append(k)
             continue
         R = fuera_de_muestra(D)
         indices[k], est[k] = s, estimar(s, D, R)
@@ -311,7 +317,7 @@ def main():
     from . import estado
     previo = json.loads(estado.ARCHIVO.read_text(encoding="utf-8")).get("precios", {}).get("series", {}) if estado.ARCHIVO.exists() else {}
     sellos = [{"serie": s, "mes": m, **e} for (s, m), e in sorted(leer_sellos().items())]
-    estado.guardar("precios", {"series": {**previo, **hoy}, "sellos": sellos, "marcador": k.to_dict("records")})
+    estado.guardar("precios", {"series": {k: {**previo, **hoy}[k] for k in MODELOS if k in previo or k in hoy}, "sin_respuesta": fallos, "sellos": sellos, "marcador": k.to_dict("records")})
 
 
 if __name__ == "__main__":
