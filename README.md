@@ -5,7 +5,14 @@
 [![Portada de la web: hilos de luz dorada y el panel con los modelos](docs/portada.webp)](https://aurumfx.github.io/pulso-macro/)
 
 ### [Ver la web](https://aurumfx.github.io/pulso-macro/)
-Los 41 modelos probados, los números sellados, las estrategias y las reglas, en una sola página.
+Pruébalo todo sin instalar nada.
+
+| | Qué es |
+|---|---|
+| [Pulso macro](#qué-hace) | El comercio mundial y los precios de fábrica de diez economías, antes del dato oficial |
+| [¿Aguanta tu stop?](stop) | Con qué frecuencia el empleo, el IPC o la Fed te saltan un stop |
+| [Libro de modelos](modelos) | 41 modelos con su código: 18 pasan las reglas y 23 no |
+| [Panel de un activo](activo) | Resume en una lámina los precios que le des |
 
 Hecho por [Aurum Labs](https://aurumfxlabs.com/?utm_source=github&utm_medium=readme): macro, divisas, oro e índices en español. [Cuenta gratis](https://aurumfxlabs.com/auth/entrar?volver=%2Fdashboard%2F), sin tarjeta.
 
@@ -43,8 +50,12 @@ python3 -m pip install -r requirements.txt
 python3 -m pulso --ver       # la estimación de hoy, sin guardar nada
 python3 -m pulso --validar   # repite la validación completa
 python3 -m pulso             # sella lo nuevo, actualiza el marcador y dibuja el panel
+python3 -m pulso.precios --ver   # precios de fábrica y de importación
 ```
-No hace falta ninguna clave. Con GitHub Actions se actualiza solo entre el 18 y el 28 de cada mes.
+No hace falta ninguna clave. Con GitHub Actions se actualiza solo: el comercio, entre el 18 y el 28 de cada mes; los precios, cada lunes y del 1 al 9.
+
+## Precios de fábrica y de importación
+La misma idea con la energía y la divisa, que se conocen cada día, mientras que el índice oficial tarda semanas. Cubre Alemania, zona euro, Francia, Italia, España, Países Bajos, Suecia, Canadá y Japón, más los precios de importación de Alemania. El error baja entre un 15 % y un 54 % según la serie. Los resultados están en [docs/REGLAS.md](docs/REGLAS.md). Primer sello: enero de 2027.
 
 ## Cómo funciona
 Se estima el cambio en dos meses del comercio mundial con una regresión sencilla: dos retardos del propio dato más el cambio de las exportaciones de los tres países, en dólares. Para cada mes solo se usan objetivos ya publicados en ese momento.
@@ -60,8 +71,9 @@ Se estima el cambio en dos meses del comercio mundial con una regresión sencill
 El código es libre (MIT). Los datos no se guardan aquí, se descargan de sus fuentes:
 - [CPB World Trade Monitor](https://www.cpb.nl/en/world-trade-monitor), de uso libre citando la fuente.
 - [OCDE, indicadores económicos principales](https://data-explorer.oecd.org/), CC BY 4.0.
+- Precios: Eurostat, Statistics Canada, Banco de Japón, Energinet, EIA, BPI y BCE.
 
-Ni el CPB ni la OCDE participan en este proyecto ni lo respaldan.
+Ninguna de estas fuentes participa en este proyecto ni lo respalda.
 
 Hecho por [Aurum Labs](https://aurumfxlabs.com).
 
@@ -79,4 +91,6 @@ Hecho por [Aurum Labs](https://aurumfxlabs.com).
 python3 -m pip install -r requirements.txt
 python3 -m pulso --ver
 ```
+Also here: factory and import price nowcasts for ten series, [stop-loss odds around US data](stop), and [41 macro models with their code](modelos), including the 23 that failed.
+
 No API keys. MIT licence for the code. Not investment advice.

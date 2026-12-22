@@ -31,7 +31,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:poi
 .top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:18px clamp(18px,4.6vw,64px);background:linear-gradient(#0b0805d9,#0b080500)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:17px;white-space:nowrap;min-height:44px}
 .logo svg{width:22px;height:18px}
-.top nav{display:flex;gap:30px;margin:0 auto}
+.top nav{display:flex;gap:clamp(15px,2vw,28px);margin:0 auto;white-space:nowrap}
 .top nav a{font-size:14px;text-decoration:none;padding:11px 0}
 .top nav a:hover{color:var(--gold)}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:0 22px;border-radius:99px;border:0;background:#3a3227cc;text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
@@ -56,7 +56,7 @@ h1,.esc h2{font-weight:400;font-size:clamp(36px,4.6vw,62px);line-height:1.06;let
 </style>
 <header class="top">
  <a class="logo" href="#inicio"><svg viewBox="0 0 22 18" fill="none" stroke="#e6b64e" stroke-width="2.6" stroke-linecap="round"><path d="M2 16 7 2M8.5 16l5-14M15 16l5-14"/></svg>Aurum Labs</a>
- <nav aria-label="Secciones"><a href="#modelos">Modelos</a><a href="#marcador">Marcador</a><a href="#estrategias">Estrategias</a><a href="#proyectos">Proyectos</a><a href="#reglas">Reglas</a><a href="#aurumlabs" style="color:var(--gold)">La web completa</a></nav>
+ <nav aria-label="Secciones"><a href="#stop">Tu stop</a><a href="#modelos">Modelos</a><a href="#marcador">Marcador</a><a href="#estrategias">Estrategias</a><a href="#proyectos">Proyectos</a><a href="#reglas">Reglas</a><a href="#aurumlabs" style="color:var(--gold)">La web completa</a></nav>
  <a class="pill" href="https://github.com/AurumFx/pulso-macro">GitHub</a>
 </header>
 
@@ -162,6 +162,7 @@ h3{font-weight:500;font-size:17px;letter-spacing:-.01em}
  <div class="lat"><b>Laboratorio</b>
   <div class="tabs" role="tablist" aria-label="Laboratorio" id="tabs">
    <button role="tab" id="t-resumen" data-v="resumen" aria-controls="v-resumen" aria-selected="true"><svg viewBox="0 0 18 18"><path d="M2.5 2.5h5v5h-5zM10.5 2.5h5v5h-5zM2.5 10.5h5v5h-5zM10.5 10.5h5v5h-5z"/></svg>Resumen</button>
+   <button role="tab" id="t-stop" data-v="stop" aria-controls="v-stop" aria-selected="false" tabindex="-1"><svg viewBox="0 0 18 18"><path d="M9 2l6 2.5v4.5c0 3.5-2.5 6-6 7-3.5-1-6-3.5-6-7V4.5zM6.5 9l2 2 3.200-3.800"/></svg>Tu stop</button>
    <button role="tab" id="t-modelos" data-v="modelos" aria-controls="v-modelos" aria-selected="false" tabindex="-1"><svg viewBox="0 0 18 18"><path d="M2 13l4-5 3.5 3L16 4M12 4h4v4"/></svg>Modelos</button>
    <button role="tab" id="t-marcador" data-v="marcador" aria-controls="v-marcador" aria-selected="false" tabindex="-1"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5"/><circle cx="9" cy="9" r="2.5"/></svg>Marcador</button>
    <button role="tab" id="t-estrategias" data-v="estrategias" aria-controls="v-estrategias" aria-selected="false" tabindex="-1"><svg viewBox="0 0 18 18"><path d="M4 2v14M4 5h3v6H4M13 2v14M13 7h-3v5h3"/></svg>Estrategias</button>
@@ -172,15 +173,15 @@ h3{font-weight:500;font-size:17px;letter-spacing:-.01em}
  <div class="cuer">
 
  <div role="tabpanel" id="v-resumen" aria-labelledby="t-resumen">
-  <dl class="kpi num"><div><dt>Modelos probados</dt><dd>41</dd></div><div><dt>Pasan las reglas</dt><dd>18</dd></div><div><dt>Números sellados</dt><dd>2</dd></div><div><dt>Próximo dato</dt><dd id="prox">24 dic</dd></div></dl>
-  <div class="box avi"><p>Comercio mundial de octubre<span>Sellado el 22 de diciembre de 2026</span></p><strong class="num">120,4</strong><button data-ir="marcador">Ver el sello</button></div>
+  <dl class="kpi num"><div><dt>Modelos probados</dt><dd>41</dd></div><div><dt>Pasan las reglas</dt><dd>18</dd></div><div><dt>Números sellados</dt><dd id="ksel">2</dd></div><div><dt>Próximo dato</dt><dd id="prox">24 dic</dd></div></dl>
+  <div class="box avi"><p>¿Aguanta tu stop?<span>20 pips en EUR/USD con el informe de empleo de EE. UU.</span></p><strong class="num" id="avs">salta 51 de cada 100 veces</strong><button data-ir="stop">Probar el tuyo</button></div>
   <div class="dos">
    <div class="box"><h3>Cuánto error quita cada modelo</h3><p class="s">Error al cuadrado que se ahorra, en %, frente a usar solo la historia del dato. El mejor de cada zona, sin contar los casi mecánicos.</p>
     <ol class="esca num" id="esca"></ol><ol class="pie" id="pie"></ol></div>
    <div class="box"><h3>Lo último</h3><ul class="nov">
-    <li>Primeros dos sellos guardados<p class="s">Octubre y noviembre del comercio mundial, el 22 de diciembre.</p></li>
-    <li>El código ya es público<p class="s">Pulso macro está en GitHub, con pruebas automáticas.</p></li>
-    <li>Cuatro modelos se quedan fuera<p class="s">Exportaciones, industria, salarios y vacantes: no se publican.</p></li></ul></div>
+    <li>¿Aguanta tu stop? ya funciona<p class="s">Doce años de velas de un minuto y tres datos que pasan las reglas.</p></li>
+    <li>Todo el código es público<p class="s">Los 41 modelos, la herramienta del stop y el panel de un activo.</p></li>
+    <li>Primeros dos sellos guardados<p class="s">Comercio mundial de octubre y noviembre. El primero se comprueba el 24 de diciembre.</p></li></ul></div>
   </div>
   <div class="box"><h3>Proyectos</h3><div class="pro" id="pro"></div></div>
  </div>
@@ -201,6 +202,42 @@ h3{font-weight:500;font-size:17px;letter-spacing:-.01em}
 .mod p.x{padding:0 4px 16px 52px;color:#d8cebc;font-size:15px;max-width:74ch}
 @media(max-width:700px){.mod summary{grid-template-columns:26px minmax(0,1fr) auto;gap:10px}.mod .bar{display:none}.mod p.x{padding-left:40px}}
 </style>
+<style>
+.sto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;margin-bottom:14px}
+.cam{border:0;margin:0 0 18px;padding:0}.cam legend,.cam label{font-size:15px;color:var(--mut);padding:0;margin-bottom:8px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg label{margin:0;position:relative}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;color:var(--ink)}
+.seg input:checked+span{background:var(--gold);border-color:var(--gold);color:#17110a;font-weight:500}.seg input:focus-visible+span{outline:2px solid var(--gold);outline-offset:3px}
+.val{display:flex;align-items:center;gap:12px}.val input[type=number]{width:104px;min-height:48px;border-radius:10px;border:1px solid var(--line);background:#0f0b08;padding:0 12px;font-size:19px}
+.val input[type=range]{flex:1;accent-color:var(--gold);height:44px}.val output,.val b{font-weight:400;color:var(--mut)}
+.gra{font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-.045em;color:var(--gold)}.gra small{font-size:.36em;letter-spacing:-.01em;color:var(--ink)}
+.pts{display:grid;grid-template-columns:repeat(20,1fr);gap:clamp(3px,.6vw,6px);margin:18px 0 6px}.pts i{aspect-ratio:1;border-radius:50%;background:#3a3024;transition:background .25s}.pts i.on{background:var(--gold)}.pts.no i.on{background:#cfc5b3}
+.dosp{display:grid;grid-template-columns:1fr;gap:4px}.cla{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:17px;line-height:1.45}.cla b{font-weight:500;color:var(--gold)}
+.pru{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.pru strong{display:block;font-weight:400;font-size:26px;letter-spacing:-.03em}
+@media(max-width:800px){.sto,.pru{grid-template-columns:minmax(0,1fr)}}
+</style>
+ <div role="tabpanel" id="v-stop" aria-labelledby="t-stop" hidden>
+  <div class="vt"><h3>¿Aguanta tu stop?</h3><p class="s">Estás dentro y sale un dato de EE. UU. Con qué frecuencia te habría saltado ese stop en la primera hora, según lo que pasó desde 2015.</p></div>
+  <div class="sto">
+   <form class="box" id="fs">
+    <fieldset class="cam"><legend>Mercado</legend><div class="seg" id="s-m"></div></fieldset>
+    <fieldset class="cam"><legend>Dato</legend><div class="seg" id="s-d"></div><p class="s" id="s-f" style="margin-top:8px"></p></fieldset>
+    <div class="cam"><label for="s-s">Tu stop</label><div class="val"><input type="number" id="s-s" inputmode="decimal" min="1" step="any" value="20"><b class="un">pips</b><input type="range" id="s-r" min="2" max="150" value="20" aria-label="Tu stop"></div></div>
+    <div class="cam" style="margin:0"><label for="s-a">Cuánto se mueve el mercado al día</label><div class="val"><input type="number" id="s-a" inputmode="decimal" min="1" step="any" value="68"><b class="un">pips</b></div><p class="s" style="margin-top:8px">Media de los últimos 20 días, del máximo al mínimo. <span id="s-n"></span></p></div>
+   </form>
+   <div class="box" aria-live="polite">
+    <p class="gra num"><span id="s-p">51</span> <small>de cada 100 veces salta con el dato</small></p>
+    <div class="pts" id="s-c" aria-hidden="true"></div>
+    <p class="s" style="margin-top:20px;font-size:15px;color:var(--ink)"><span id="s-q">Un día normal a esa hora: 12 de cada 100</span></p>
+    <div class="pts no" id="s-o" aria-hidden="true"></div>
+    <p class="cla" id="s-t"></p>
+   </div>
+  </div>
+  <div class="box"><h3>Por qué fiarse, y hasta dónde</h3><p class="s" style="font-size:15px;max-width:80ch">Cada fecha se estimó usando solo las anteriores. Esto es lo que baja el error frente a mirar un día normal a la misma hora:</p>
+   <div class="pru num" style="margin:16px 0"><p><strong>49 %</strong>Fed, 60 decisiones</p><p><strong>30 %</strong>Empleo, 113 informes</p><p><strong>21 %</strong>IPC, 115 informes. Se queda corto: cuando dice 29 de cada 100, ocurren 37</p></div>
+   <p class="s" style="max-width:80ch">No cuenta la horquilla ni el deslizamiento, y en un dato el bróker puede cerrarte peor de lo que pusiste. No dice hacia dónde irá el precio ni si conviene operar. Velas de enero de 2015 a noviembre de 2026.</p></div>
+ </div>
+
  <div role="tabpanel" id="v-modelos" aria-labelledby="t-modelos" hidden>
   <div class="vt"><h3>Los 41 modelos</h3><p class="s">Toca uno para ver qué hace y por qué pasó o no.</p></div>
   <div class="fil"><button data-f="" aria-pressed="true">Todos</button><button data-f="si" aria-pressed="false">Pasan</button><button data-f="no" aria-pressed="false">No pasan</button>
@@ -220,15 +257,19 @@ h3{font-weight:500;font-size:17px;letter-spacing:-.01em}
  <div role="tabpanel" id="v-marcador" aria-labelledby="t-marcador" hidden>
   <div class="vt"><h3>Marcador</h3><p class="s">Aquí se ve si los números sellados aciertan. Cuenta la primera publicación del dato, aunque luego se revise.</p></div>
   <div class="mm">
-  <div class="box"><table class="tb stack num"><thead><tr><th>Mes</th><th>Sellado</th><th>Rango del 80 %</th><th>Frente a un año antes</th><th>Dato oficial</th></tr></thead><tbody>
+  <div class="box"><table class="tb stack num"><thead><tr><th>Mes</th><th>Sellado</th><th>Rango del 80 %</th><th>Frente a un año antes</th><th>Dato oficial</th></tr></thead><tbody id="tsel">
    <tr><td data-l="Mes">Octubre de 2026</td><td data-l="Sellado" style="color:var(--gold)">120,4</td><td data-l="Rango del 80 %">118,5 a 122,3</td><td data-l="En un año">+9,2 %</td><td data-l="Dato oficial"><span id="of">Sale el 24 de diciembre a las 12:00</span></td></tr>
    <tr><td data-l="Mes">Noviembre de 2026</td><td data-l="Sellado" style="color:var(--gold)">121,0</td><td data-l="Rango del 80 %">119,1 a 122,9</td><td data-l="En un año">+8,4 %</td><td data-l="Dato oficial">Pendiente</td></tr></tbody></table>
    <p class="s" style="margin-top:10px">Índice de volumen, 2021 = 100.</p></div>
   <div class="dos" style="margin:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
-   <div class="box"><h3>El comercio mundial está en máximos</h3><p class="s">Dato oficial desde 2022 y los dos meses estimados.</p><svg class="gr" id="g1" role="img" aria-label="Volumen del comercio mundial de 2022 a septiembre de 2026, de 103,3 a 119,7, con estimaciones de 120,4 y 121,0"></svg><p class="ley"><span><i style="background:#f5f0e7"></i>Oficial</span><span><i style="background:var(--gold)"></i>Estimado, con su rango</span></p></div>
-   <div class="box"><h3>En 2026 el modelo se pasa por arriba</h3><p class="s">Cambio en dos meses, en %. Fuera de muestra, con datos ya revisados.</p><svg class="gr" id="g2" role="img" aria-label="Cambio real en dos meses frente al estimado por el modelo desde 2024"></svg><p class="ley"><span><i style="background:#6d6354"></i>Lo que pasó</span><span><i style="background:var(--gold)"></i>Lo que decía el modelo</span></p></div>
+   <div class="box"><h3 id="h1g">El comercio mundial está en máximos</h3><p class="s">Dato oficial desde 2022 y los dos meses estimados.</p><svg class="gr" id="g1" role="img" aria-label="Volumen del comercio mundial de 2022 a septiembre de 2026, de 103,3 a 119,7, con estimaciones de 120,4 y 121,0"></svg><p class="ley"><span><i style="background:#f5f0e7"></i>Oficial</span><span><i style="background:var(--gold)"></i>Estimado, con su rango</span></p></div>
+   <div class="box"><h3 id="h2g">En 2026 el modelo se pasa por arriba</h3><p class="s">Cambio en dos meses, en %. Fuera de muestra, con datos ya revisados.</p><svg class="gr" id="g2" role="img" aria-label="Cambio real en dos meses frente al estimado por el modelo desde 2024"></svg><p class="ley"><span><i style="background:#6d6354"></i>Lo que pasó</span><span><i style="background:var(--gold)"></i>Lo que decía el modelo</span></p></div>
   </div>
-  <div class="box"><h3>Cómo le ha ido desde 2008</h3><p class="s" style="font-size:15px;max-width:75ch">En 225 meses acertó si el comercio subía o bajaba el 74 % de las veces. Desde 2022 su error típico es de 1,15 puntos; suponer que nada cambia da 1,39.</p>
+  <div class="box"><h3>Precios de fábrica y de importación</h3><p class="s" style="max-width:80ch">Cambio del mes en %. Es la estimación de hoy; se sella del 1 al 9 de cada mes, antes de que lo publique ningún país. Primer sello: enero.</p>
+   <table class="tb stack num" style="margin-top:10px"><thead><tr><th>Serie</th><th>Último dato oficial</th><th>Estimación siguiente</th><th>Rango del 80 %</th><th>Frente a un año antes</th></tr></thead><tbody id="tpre"></tbody></table><p class="s" id="cpre" style="margin-top:10px"></p></div>
+  <div class="box"><h3>Ensayo de noviembre: 9 de 13</h3><p class="s" style="font-size:15px;max-width:80ch">El 9 de diciembre apuntamos lo que decían los modelos de precios para noviembre. Fue en notas nuestras, no en un sello público, así que tómalo como un ensayo. Ya han salido 13 de esos datos: en 9 el modelo se acercó más que la referencia sin precios de mercado. Acertó con los carburantes y Canadá, y perdió en las fábricas de Alemania, Francia, Italia y Japón.</p>
+   <details style="margin-top:10px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold)">Ver los 13 resultados</summary><table class="tb stack num" style="margin-top:10px"><thead><tr><th>Serie</th><th>Modelo</th><th>Sin precios de mercado</th><th>Dato</th><th>Resultado</th></tr></thead><tbody id="tnov"></tbody></table></details></div>
+  <div class="box"><h3>El modelo de comercio desde 2008</h3><p class="s" style="font-size:15px;max-width:75ch">En 225 meses acertó si el comercio subía o bajaba el 74 % de las veces. Desde 2022 su error típico es de 1,15 puntos; suponer que nada cambia da 1,39.</p>
    <p class="s" style="margin-top:12px">Huella del archivo sellado (sha256), para comprobar que no ha cambiado:</p><p class="s hash">69e6c724eccb45b24135703d1d6eedf21c7a59901dffab684889ceb976f6c58d</p></div>
   </div>
  </div>
@@ -250,16 +291,21 @@ pre{margin:0;background:#0b0805;border:1px solid var(--line);border-radius:10px;
 @media(max-width:800px){.fic article{grid-template-columns:minmax(0,1fr)}}
 </style>
  <div role="tabpanel" id="v-proyectos" aria-labelledby="t-proyectos" hidden>
-  <div class="vt"><h3>Proyectos</h3><p class="s">Lo que ya se puede descargar y lo que viene.</p></div>
+  <div class="vt"><h3>Proyectos</h3><p class="s">Todo se puede descargar, usar y modificar.</p></div>
   <div class="fic">
    <article class="box"><div><span class="st si">Abierto</span><h3>Pulso macro</h3><p>Estima el comercio mundial con las exportaciones de Corea, China y Japón, que salen semanas antes que el dato oficial. Se actualiza solo cada mes y no necesita ninguna clave.</p><a class="pill w" href="https://github.com/AurumFx/pulso-macro">Abrir en GitHub <i aria-hidden="true">+</i></a></div>
     <div><pre id="cod">git clone https://github.com/AurumFx/pulso-macro
 cd pulso-macro
 python3 -m pip install -r requirements.txt
 python3 -m pulso --ver</pre><button class="cop" id="cop">Copiar los comandos</button></div></article>
-   <article class="box"><div><span class="st du">En preparación</span><h3>¿Aguanta tu stop?</h3><p>Pones un stop y te dice con qué probabilidad lo salta un dato importante, según lo que pasó otras veces.</p></div><div><p>Primera prueba con 20 pips en EUR/USD: el día de la Fed el stop salta el 52 % de las veces, frente al 5 % de un momento normal. Falta la validación completa con velas de un minuto.</p></div></article>
-   <article class="box"><div><span class="st du">Sin publicar todavía</span><h3>Libro de modelos 15 a 55</h3><p>El código de los 41 modelos de esta página. Las fichas ya están aquí.</p></div><div><p>Los siguientes candidatos son los de precios de fábrica e importación de Alemania, zona euro, Suecia, Canadá y Japón.</p></div></article>
-   <article class="box"><div><span class="st du">Sin publicar todavía</span><h3>Panel de un activo</h3><p>Un script que resume en una lámina el historial de precios de cualquier activo.</p></div><div><p>Funciona con un archivo de precios en CSV.</p></div></article>
+   <article class="box"><div><span class="st si">Abierto</span><h3>¿Aguanta tu stop?</h3><p>Pones un stop y te dice cuántas veces lo habría saltado el empleo, el IPC o la Fed. Puedes usarlo aquí o en tu ordenador, también con las velas de tu bróker.</p><a class="pill" href="https://github.com/AurumFx/pulso-macro/tree/main/stop">Ver el código</a></div>
+    <div><pre>python3 -m stop EURUSD empleo 20
+python3 -m stop XAUUSD fed 25 --rango 60</pre><button class="cop" style="margin-right:6px" type="button" data-ir="stop">Usarlo aquí</button></div></article>
+   <article class="box"><div><span class="st si">Abierto</span><h3>Libro de modelos 15 a 55</h3><p>Los 41 modelos de esta página, con sus reglas dentro del código. Cada uno baja sus datos, se examina y dibuja su lámina.</p><a class="pill" href="https://github.com/AurumFx/pulso-macro/tree/main/modelos">Ver el código</a></div>
+    <div><pre>cd modelos/36_suecia_ipcf
+python3 suecia_ipcf.py</pre><p>Tres usan precios de Yahoo, que solo permite uso personal, y uno necesita tu propio archivo de futuros.</p></div></article>
+   <article class="box"><div><span class="st si">Abierto</span><h3>Panel de un activo</h3><p>Resume en una lámina los precios que le des: tendencia, volatilidad, caídas y cuánto se mueve al día. Lee archivos de TradingView, MT5 y Excel.</p><a class="pill" href="https://github.com/AurumFx/pulso-macro/tree/main/activo">Ver el código</a></div>
+    <div><pre>python3 -m activo oro.csv</pre></div></article>
   </div>
  </div>
 
@@ -329,7 +375,7 @@ const es=(x,d=1)=>x.toFixed(d).replace('.',',').replace('-','−');
 const P='Precios',C='Comercio e industria',B='Bonos y mercados',K='Ciclo y empleo';
 // número, nombre, zona, tema, estado, mejora %, cifra corta, explicación
 const M=[
-[51,'Comercio mundial','Mundo',C,'si',45,'','Usa las exportaciones de Corea, China y Japón, que salen semanas antes. Sin 2008 ni la covid mejora un 30 %. Es el primero con código público.'],
+[51,'Comercio mundial','Mundo',C,'si',45,'','Usa las exportaciones de Corea, China y Japón, que salen semanas antes. Sin 2008 ni la covid mejora un 30 %. Es el que se sella cada mes.'],
 [43,'Precios industriales de Suecia','Suecia',P,'si',54,'','Electricidad mayorista y petróleo en coronas. Mejora un 49 % hasta 2016 y un 55 % desde 2017.'],
 [19,'IPC de Estados Unidos','EE. UU.',P,'si',50,'','La gasolina semanal adelanta la inflación del mes. Gana en las dos mitades.'],
 [45,'Precios de importación de Alemania','Alemania',P,'si',49,'','Petróleo en euros y cambio del euro contra el dólar. Sin 2022 mejora aún más, un 58 %.'],
@@ -380,42 +426,84 @@ const barras=[['Suecia',54],['EE. UU.',50],['Alemania',49],['Mundo',45],['Canad�
 $('#esca').innerHTML=barras.map(b=>`<li style="--h:${b[1]/54*86}"><b>${b[1]}</b></li>`).join('');
 const corto={Suecia:'Suec.','EE. UU.':'EE.UU.',Alemania:'Alem.','Canadá':'Can.','Zona euro':'Euro'};
 $('#pie').innerHTML=barras.map(b=>`<li><span class="lg">${b[0]}</span><abbr class="co" title="${b[0]}">${corto[b[0]]||b[0]}</abbr></li>`).join('');
-$('#pro').innerHTML=[['Pulso macro','Abierto'],['¿Aguanta tu stop?','En preparación'],['Libro de modelos','Fichas listas'],['Panel de un activo','Sin publicar']].map(p=>`<button data-ir="proyectos"><div>${p[0]}<span>${p[1]}</span></div><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>`).join('');
+$('#pro').innerHTML=[['Pulso macro','Abierto'],['¿Aguanta tu stop?','Abierto'],['Libro de modelos','Abierto'],['Panel de un activo','Abierto']].map(p=>`<button data-ir="${p[0][0]==='¿'?'stop':'proyectos'}"><div>${p[0]}<span>${p[1]}</span></div><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>`).join('');
 $('#est').innerHTML=E.map(e=>`<tr><td data-l="Idea">${e[0]}</td><td data-l="Sharpe">${e[1]}</td><td data-l="Siempre dentro">${e[2]}</td><td data-l="Veredicto" class="st ${e[4]}" style="text-align:left"><span>${e[3]}</span></td></tr>`).join('');
+const CAR={15:'15_prima_plazo',16:'16_growth_at_risk',17:'17_nowcast_pib',18:'18_dollar_carry',19:'19_nowcast_ipc',20:'20_bonos_g10',21:'21_prima_varianza',22:'22_deriva_fomc',23:'23_ciclo_subastas',24:'24_gestion_volatilidad',25:'25_nowcast_ipc_g10',26:'26_27_factores_bonos',27:'26_27_factores_bonos',28:'28_recesion_curva',29:'29_30_ciclo_g10',30:'29_30_ciclo_g10',31:'31_nowcast_paro',32:'32_inflacion_alimentos',33:'33_alemania_industria',34:'34_canada_ipc',35:'35_reino_unido_ipc',36:'36_suecia_ipcf',37:'37_noruega_ipc',38:'38_alemania_precios_industriales',39:'39_zona_euro_precios_industriales',40:'40_traslado_bienes'};
+const cod=n=>'https://github.com/AurumFx/pulso-macro/tree/main/modelos/'+(CAR[n]||(n<51?'41_50_tanda_precios':'51_55_medir_economia'));
 const EST={si:'Pasa',no:'No pasa',du:'En duda'};
 let filtro='';
 const llano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function modelos(){
  const c=$('#cat').value,q=llano($('#bus').value.trim());
  const l=M.filter(m=>(!filtro||(filtro==='no'?m[4]==='no':m[4]!=='no'))&&(!c||m[3]===c)&&(!q||llano(m.join(' ')).includes(q)));
- $('#mod').innerHTML=l.map(m=>`<details><summary><span class="n">${m[0]}</span><span>${m[1]}<span class="c">${m[2]}</span></span><span class="bar">${m[5]!=null?`<i style="--w:${m[5]};${m[4]==='si'?'':'background:#7a6e5c'}"></i>${es(m[5],m[5]%1?1:0)} %`:m[6]}</span><span class="st ${m[4]}">${EST[m[4]]}</span></summary><p class="x">${m[7]}${m[5]!=null?` <span style="color:var(--mut)">Error al cuadrado: ${es(m[5],m[5]%1?1:0)} % menos.</span>`:m[6]?` <span style="color:var(--mut)">${m[6]}.</span>`:''}</p></details>`).join('')||'<p class="s" style="padding:20px 4px">No hay ninguno con ese filtro. Prueba con otro país o quita el tema.</p>';
+ $('#mod').innerHTML=l.map(m=>`<details><summary><span class="n">${m[0]}</span><span>${m[1]}<span class="c">${m[2]}</span></span><span class="bar">${m[5]!=null?`<i style="--w:${m[5]};${m[4]==='si'?'':'background:#7a6e5c'}"></i>${es(m[5],m[5]%1?1:0)} %`:m[6]}</span><span class="st ${m[4]}">${EST[m[4]]}</span></summary><p class="x">${m[7]}${m[5]!=null?` <span style="color:var(--mut)">Error al cuadrado: ${es(m[5],m[5]%1?1:0)} % menos.</span>`:m[6]?` <span style="color:var(--mut)">${m[6]}.</span>`:''} <a href="${cod(m[0])}">Ver el código</a></p></details>`).join('')||'<p class="s" style="padding:20px 4px">No hay ninguno con ese filtro. Prueba con otro país o quita el tema.</p>';
  $('#cuenta').textContent=l.length===1?'1 modelo':l.length+' modelos';
 }
 $$('.fil button').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;$$('.fil button').forEach(x=>x.setAttribute('aria-pressed',x===b));modelos()});
 $('#cat').onchange=$('#bus').oninput=modelos;modelos();
 $('#cop').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#cod').textContent);b.textContent='Copiado'}catch{b.textContent='Selecciónalo y cópialo a mano'}setTimeout(()=>b.textContent='Copiar los comandos',2200)};
-if(Date.now()>Date.UTC(2026,11,24,11)){$('#of').textContent='Publicado el 24 de diciembre; falta anotarlo';$('#prox').textContent='Enero'}
+if(Date.now()>Date.UTC(2026,11,24,13)){$('#prox').textContent='Enero'}
 
 /* ---------- gráficos del marcador ---------- */
-const niv=[103.3,103.2,101.1,101.9,103.8,103.7,103.8,104.1,104.8,104.1,102.3,101.4,101.6,101.5,103.3,101.6,102.5,102,102.1,102.5,102.4,103.6,102.4,103.5,103,104.6,103.2,104.4,104.5,105.1,105,106.7,105.9,106.6,106.6,106.9,107.2,108.1,110.4,108.9,109,108.4,110.2,109.9,111.1,110.2,111.6,112,115,116.4,113.3,114.1,114.6,116.7,116.8,116.9,119.7];
-const cam=[[.5,1.6],[1.1,.4],[.2,-.7],[-.2,-.6],[1.2,1],[.7,.4],[.5,-.2],[1.6,.8],[.9,1],[-.1,.3],[.6,-.6],[.2,.1],[.5,-.6],[1.1,.6],[3,1.1],[.8,1.2],[-1.2,-.1],[-.5,.4],[1.1,.3],[1.4,.3],[.8,.7],[.3,-.2],[.4,.3],[1.6,1.3],[3,3.8],[3.9,5],[-1.5,1.8],[-2,.9],[1.1,2.3],[2.2,3.8],[1.9,2],[.2,1.1],[2.5,3.1]];
-function g1(){const s=$('#g1'),w=s.clientWidth,h=250;if(!w)return;const n=niv.length+2,x=i=>32+i*(w-50)/(n-1),y=v=>h-26-(v-100)/(124-100)*(h-44);
+let niv=[103.3,103.2,101.1,101.9,103.8,103.7,103.8,104.1,104.8,104.1,102.3,101.4,101.6,101.5,103.3,101.6,102.5,102,102.1,102.5,102.4,103.6,102.4,103.5,103,104.6,103.2,104.4,104.5,105.1,105,106.7,105.9,106.6,106.6,106.9,107.2,108.1,110.4,108.9,109,108.4,110.2,109.9,111.1,110.2,111.6,112,115,116.4,113.3,114.1,114.6,116.7,116.8,116.9,119.7];
+let cam=[[.5,1.6],[1.1,.4],[.2,-.7],[-.2,-.6],[1.2,1],[.7,.4],[.5,-.2],[1.6,.8],[.9,1],[-.1,.3],[.6,-.6],[.2,.1],[.5,-.6],[1.1,.6],[3,1.1],[.8,1.2],[-1.2,-.1],[-.5,.4],[1.1,.3],[1.4,.3],[.8,.7],[.3,-.2],[.4,.3],[1.6,1.3],[3,3.8],[3.9,5],[-1.5,1.8],[-2,.9],[1.1,2.3],[2.2,3.8],[1.9,2],[.2,1.1],[2.5,3.1]];
+let SEL=[{mes:'2026-10',indice:120.4,rango:[118.5,122.3],interanual:9.2},{mes:'2026-11',indice:121,rango:[119.1,122.9],interanual:8.4}],ULT='2026-09';
+const MES='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),mes=m=>{const s=MES[m.slice(5)-1];return s[0].toUpperCase()+s.slice(1)+' de '+m.slice(0,4)};
+function g1(){const s=$('#g1'),w=s.clientWidth,h=250;if(!w)return;const e=SEL.filter(q=>q.mes>ULT).map(q=>[q.indice,...q.rango]),n=niv.length+e.length,x=i=>32+i*(w-50)/(n-1),tope=Math.max(124,...niv.map(v=>v+3),...e.map(q=>q[2]+1)),y=v=>h-26-(v-100)/(tope-100)*(h-44);
  let o='';for(const v of[100,105,110,115,120])o+=`<path d="M32 ${y(v)}H${w-6}" stroke="#30281e"/><text x="0" y="${y(v)+4}">${v}</text>`;
- for(let a=0;a<5;a++)o+=`<text x="${x(a*12)}" y="${h-4}">${2022+a}</text>`;
- const e=[[120.4,118.5,122.3],[121,119.1,122.9]],k=niv.length;
+ for(let a=0;a*12<niv.length;a++)o+=`<text x="${x(a*12)}" y="${h-4}">${2022+a}</text>`;
+ const k=niv.length;
  e.forEach((q,i)=>o+=`<path d="M${x(k+i)} ${y(q[1])}V${y(q[2])}" stroke="#e6b64e" stroke-opacity=".4" stroke-width="7"/>`);
- o+=`<path d="M${niv.map((v,i)=>x(i)+' '+y(v)).join('L')}" fill="none" stroke="#f5f0e7" stroke-width="2.2" stroke-linejoin="round"/><path d="M${x(k-1)} ${y(niv[k-1])}L${x(k)} ${y(120.4)}L${x(k+1)} ${y(121)}" fill="none" stroke="#e6b64e" stroke-width="2.2" stroke-dasharray="4 3"/>`;
+ o+=`<path d="M${niv.map((v,i)=>x(i)+' '+y(v)).join('L')}" fill="none" stroke="#f5f0e7" stroke-width="2.2" stroke-linejoin="round"/><path d="M${x(k-1)} ${y(niv[k-1])}${e.map((q,i)=>`L${x(k+i)} ${y(q[0])}`).join("")}" fill="none" stroke="#e6b64e" stroke-width="2.2" stroke-dasharray="4 3"/>`;
  e.forEach((q,i)=>o+=`<circle cx="${x(k+i)}" cy="${y(q[0])}" r="4" fill="#e6b64e"/>`);
- o+=`<text x="${x(k-1)-10}" y="${y(119.7)-8}" text-anchor="end" style="fill:#f5f0e7">Sept: 119,7</text>`;s.innerHTML=o}
-function g2(){const s=$('#g2'),w=s.clientWidth,h=250;if(!w)return;const n=cam.length,x=i=>30+(i+.5)*(w-36)/n,y=v=>h-26-(v+2.6)/(5.6+2.6)*(h-40),a=(w-36)/n*.62;
+ o+=`<text x="${x(k-1)-10}" y="${y(niv[k-1])-8}" text-anchor="end" style="fill:#f5f0e7">${mes(ULT).slice(0,3)}: ${es(niv[k-1])}</text>`;s.innerHTML=o}
+function g2(){const s=$('#g2'),w=s.clientWidth,h=250;if(!w)return;const n=cam.length,x=i=>30+(i+.5)*(w-36)/n,lo=Math.min(-2.6,...cam.flat().map(v=>v-.6)),hi=Math.max(5.6,...cam.flat().map(v=>v+.6)),y=v=>h-26-(v-lo)/(hi-lo)*(h-40),a=(w-36)/n*.62;
  let o='';for(const v of[-2,0,2,4])o+=`<path d="M30 ${y(v)}H${w-6}" stroke="${v?'#30281e':'#6d6354'}"/><text x="0" y="${y(v)+4}">${v<0?'−'+-v:v}</text>`;
- [2024,2025,2026].forEach((t,i)=>o+=`<text x="${x(i*12)-a/2}" y="${h-4}">${t}</text>`);
+ [2024,2025,2026,2027,2028].filter((t,i)=>i*12<n).forEach((t,i)=>o+=`<text x="${x(i*12)-a/2}" y="${h-4}">${t}</text>`);
  cam.forEach((c,i)=>o+=`<rect x="${x(i)-a/2}" width="${a}" y="${Math.min(y(0),y(c[0]))}" height="${Math.abs(y(0)-y(c[0]))}" fill="#6d6354"/>`);
  o+=`<path d="M${cam.map((c,i)=>x(i)+' '+y(c[1])).join('L')}" fill="none" stroke="#e6b64e" stroke-width="2"/>`+cam.map((c,i)=>`<circle cx="${x(i)}" cy="${y(c[1])}" r="2.6" fill="#e6b64e"/>`).join('');s.innerHTML=o}
+const NOV=[[41,'Carburantes, zona euro',-4.5,-1.2,-5.9],[41,'Carburantes, Alemania',-4.5,-1.6,-6.2],[41,'Carburantes, Francia',-4,-.2,-7.9],[41,'Carburantes, Italia',-3,-.6,-1.9],[41,'Carburantes, España',-5.4,-1.6,-7],[41,'Carburantes, Países Bajos',-5.1,-1.3,-9.6],[47,'Materias primas, Canadá',-9.4,-2,-7.5],[46,'Fábrica, Canadá',-1.4,-.1,-2.9],[49,'Importación, Japón',1.8,1.6,2.7],[48,'Fábrica, Japón',.2,.5,.6],[38,'Fábrica, Alemania',.7,.6,.4],[39,'Fábrica, Francia',.8,1.1,2.5],[39,'Fábrica, Italia',.6,.5,.3]];
+const sg=x=>(x>0?'+':'')+es(x),celda=(l,v,s='')=>`<td data-l="${l}"${s}>${v}</td>`;
+$('#tnov').innerHTML=NOV.map((q,i)=>'<tr>'+celda('Serie',q[1])+celda('Modelo',sg(q[2])+' %')+celda('Sin mercado',sg(q[3])+' %')+celda('Dato',sg(q[4])+' %')+celda('Resultado',`<span class="st ${i<9?'si':'no'}">${i<9?'Más cerca':'Más lejos'}</span>`)+'</tr>').join('');
+const lim=s=>String(s).replace(/[&<>"']/g,'');
+function estado(E){try{
+ const c=E.comercio,p=E.precios;
+ if(c){niv=c.nivel.map(Number);cam=c.cambio.map(q=>q.map(Number));SEL=c.sellos.map(s=>({mes:lim(s.mes),indice:+s.indice,rango:s.rango.map(Number),interanual:+s.interanual,dato:s.dato==null?null:+s.dato,dentro:s.dentro}));ULT=lim(c.ultimo);
+  $('#tsel').innerHTML=SEL.slice().sort((a,b)=>a.mes<b.mes?1:-1).map(s=>'<tr>'+celda('Mes',mes(s.mes))+celda('Sellado',es(s.indice),' style="color:var(--gold)"')+celda('Rango del 80 %',es(s.rango[0])+' a '+es(s.rango[1]))+celda('En un año',sg(s.interanual)+' %')+celda('Dato oficial',s.dato!=null?`<span>${es(s.dato)}. <span class="st ${s.dentro==='sí'?'si':'no'}">${s.dentro==='sí'?'Dentro del rango':'Fuera del rango'}</span></span>`:s.mes==='2026-10'?'Sale el 24 de diciembre a las 12:00':'Pendiente')+'</tr>').join('');
+  $('#h1g').textContent=niv.at(-1)>=Math.max(...niv)?'El comercio mundial está en máximos':'El comercio mundial, mes a mes';
+  const u=cam.slice(-9),d=u.reduce((a,q)=>a+q[1]-q[0],0)/u.length;$('#h2g').textContent=d>.4?'En los últimos meses el modelo se pasa por arriba':d<-.4?'En los últimos meses el modelo se queda corto':'Lo que decía el modelo y lo que pasó';g1();g2()}
+ if(p){$('#tpre').innerHTML=Object.values(p.series).map(s=>{const m=Object.keys(s.estimaciones)[0],e=m&&s.estimaciones[m];return '<tr>'+celda('Serie',lim(s.nombre))+celda('Último dato',`${mes(s.ultimo).split(' ')[0]}: ${sg(+s.cambio)} %`)+(e?celda('Estimación',`<span><span style="color:var(--gold)">${sg(+e.cambio)} %</span> en ${mes(m).split(' ')[0].toLowerCase()}${e.completo?'':', mes sin cerrar'}</span>`)+celda('Rango del 80 %',sg(+e.rango_80[0])+' a '+sg(+e.rango_80[1]))+celda('En un año',sg(+e.interanual)+' %'):celda('Estimación','Falta el tipo de cambio del mes')+celda('Rango del 80 %','')+celda('En un año',''))+'</tr>'}).join('');
+  const k=p.marcador||[],ok=k.filter(x=>x.dentro_del_rango==='sí').length;$('#cpre').textContent=(k.length?`Sellos comprobados: ${k.length}. Dentro del rango: ${ok}. `:'')+'Calculado el '+new Date(p.calculado).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})+'.'}
+ $('#ksel').textContent=SEL.length+((p&&p.sellos)||[]).length;
+}catch(e){console.warn('estado',e)}}
+const leer=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status));
+leer('estado.json').then(estado).catch(()=>{}).finally(()=>leer('https://raw.githubusercontent.com/AurumFx/pulso-macro/main/estado.json').then(estado).catch(()=>{}));
+
+/* ---------- ¿aguanta tu stop? ---------- */
+const MK={EURUSD:['EUR/USD','pips'],GBPUSD:['GBP/USD','pips'],USDJPY:['USD/JPY','pips'],XAUUSD:['Oro','$']},DT={empleo:['Empleo','el informe de empleo',['2027-01-08','2027-02-05','2027-03-05'],'14:30'],ipc:['IPC','el IPC',['2027-01-13','2027-02-11','2027-03-10'],'14:30'],fed:['Fed','la decisión de la Fed',['2027-01-27','2027-03-17'],'20:00']};
+let TB=null,St={m:'EURUSD',d:'empleo',s:20,a:null};try{St={...St,...JSON.parse(localStorage.getItem('stop')||'{}')}}catch{}
+if(!MK[St.m])St.m='EURUSD';if(!DT[St.d])St.d='empleo';
+const seg=(id,o,n)=>$(id).innerHTML=Object.entries(o).map(([k,v])=>`<label><input type="radio" name="${n}" value="${k}"${St[n]===k?' checked':''}><span>${v[0]}</span></label>`).join('');
+seg('#s-m',MK,'m');seg('#s-d',DT,'d');
+$('#s-c').innerHTML=$('#s-o').innerHTML='<i></i>'.repeat(100);
+const inter=(q,c)=>{const g=TB.rejilla,i=q/g[1];if(i>=g.length-1)return 0;const j=Math.floor(i);return c[j]+(c[j+1]-c[j])*(i-j)},inv=(p,c)=>{let j=c.findIndex(v=>v<=p);if(j<1)return j<0?TB.rejilla.at(-1):0;return TB.rejilla[j-1]+(c[j-1]-p)/(c[j-1]-c[j])*TB.rejilla[1]};
+function pinta_stop(){if(!TB)return;const T=TB.m[St.m],u=MK[St.m][1],a=St.a&&St.a[St.m]||T.rango,s=+St.s,ok=s>0&&a>0;$$('.un').forEach(b=>b.textContent=u);
+ $('#s-n').textContent=`El último que tenemos es de noviembre de 2026: ${Math.round(T.rango)} ${u}. Pon el de hoy si lo sabes.`;
+ const h=new Date().toISOString().slice(0,10),f=DT[St.d][2].find(x=>x>=h);$('#s-f').textContent=f?`El próximo sale el ${+f.slice(8)} de ${MES[f.slice(5,7)-1]} a las ${DT[St.d][3]}, hora de Madrid.`:'';
+ if(document.activeElement!==$('#s-a'))$('#s-a').value=Math.round(a);$('#s-r').max=Math.round(a*1.6);$('#s-r').value=s;
+ if(!ok){$('#s-p').textContent='–';$('#s-t').textContent='Pon un stop y un movimiento diario mayores que cero.';return}
+ const t=T[St.d],p=Math.round(100*inter(s/a,t.d)),q=Math.round(100*inter(s/a,t.s)),x=inv(.25,t.d)*a;
+ $('#s-p').textContent=p;$('#s-q').textContent=`Un día normal a esa hora: ${q} de cada 100`;$$('#s-c i').forEach((e,i)=>e.classList.toggle('on',i<p));$$('#s-o i').forEach((e,i)=>e.classList.toggle('on',i<q));
+ const X=Math.round(x);$('#s-t').innerHTML=s>=x?`Con ${DT[St.d][1]}, ese stop aguantó en al menos 3 de cada 4 ocasiones.`:`Para que solo salte 1 de cada 4 veces, el stop tendría que ser de <b>${X} ${u}</b>. Arriesgando el mismo dinero, tu posición sería un ${Math.round(100*(1-s/x))} % más pequeña.`;
+ try{localStorage.setItem('stop',JSON.stringify(St))}catch{}}
+$('#fs').onsubmit=e=>e.preventDefault();
+$('#fs').oninput=e=>{const i=e.target;if(i.name==='m'){const ant=TB&&(St.a&&St.a[St.m]||TB.m[St.m].rango),k=St.s/ant;St.m=i.value;if(TB){St.s=Math.max(1,Math.round(k*(St.a&&St.a[St.m]||TB.m[St.m].rango)));$('#s-s').value=St.s}}else if(i.name==='d')St.d=i.value;else if(i.id==='s-a')St.a={...St.a,[St.m]:+i.value};else{St.s=+i.value;if(i.id==='s-r')$('#s-s').value=i.value}pinta_stop()};
+$('#s-s').value=St.s;
+leer('stop.json').then(j=>{TB=j;pinta_stop();const T=j.m.EURUSD;$('#avs').textContent=`salta ${Math.round(100*inter(20/T.rango,T.empleo.d))} de cada 100 veces`}).catch(()=>{$('#s-t').textContent='No se han podido cargar las tablas. Recarga la página.'});
 const obs=new ResizeObserver(()=>{g1();g2()});obs.observe($('#g1'));
 
 /* ---------- pestañas ---------- */
-const V=['resumen','modelos','marcador','estrategias','proyectos','reglas'];
+const V=['resumen','stop','modelos','marcador','estrategias','proyectos','reglas'];
 function ver(v){V.forEach(k=>{const b=$('#t-'+k),s=k===v;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1;$('#v-'+k).hidden=!s;if(s){const t=$('#tabs');t.scrollLeft=b.offsetLeft-t.offsetLeft-20}})}
 function ir(v,suave=true){ver(v);$('#pan').scrollIntoView({behavior:suave&&!quieto?'smooth':'auto',block:'start'})}
 function ruta(suave){const v=location.hash.slice(1);if(V.includes(v))ir(v,suave);else if(v==='inicio')scrollTo({top:0})}

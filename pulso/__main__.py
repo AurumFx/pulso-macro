@@ -28,7 +28,8 @@ def main():
     print(f"\nSello guardado: {f}" if f else "\nNo hay meses nuevos que sellar")
     k = sellos.marcador(v)
     print(k.to_string(index=False) if len(k) else "Marcador vacío: aún no hay ningún dato con el que comparar")
-    from . import panel
+    from . import estado, panel
+    estado.guardar("comercio", estado.comercio(v, R, sellos.leer(), k))
     print("Panel:", panel.dibujar(v, R, sellos.leer(), val, a.panel))
 
 

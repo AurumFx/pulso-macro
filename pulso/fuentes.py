@@ -42,8 +42,8 @@ def exportaciones():
     return leer_exportaciones(_bajar(OCDE))
 
 
-def comercio(hoy=None):
-    """Busca la última edición publicada del World Trade Monitor, hacia atrás desde hoy."""
+def comercio(hoy=None, guardar=None):
+    """Busca la última edición publicada del World Trade Monitor, hacia atrás desde hoy. Con `guardar`, deja el Excel en esa ruta."""
     m = pd.Period(hoy or pd.Timestamp.now(), "M")
     for k in range(1, 7):
         q = m - k
@@ -57,5 +57,9 @@ def comercio(hoy=None):
         enlace = re.search(r'href="([^"]+\.xlsx)"', html)
         if enlace:
             u = enlace.group(1)
-            return leer_cpb(_bajar(u if u.startswith("http") else CPB + u))
+            contenido = _bajar(u if u.startswith("http") else CPB + u)
+            if guardar:
+                with open(guardar, "wb") as f:
+                    f.write(contenido)
+            return leer_cpb(contenido)
     raise RuntimeError("no encuentro el Excel del CPB: puede que haya cambiado la dirección")

@@ -63,3 +63,18 @@ def test_un_sello_no_se_cambia_y_el_marcador_no_se_reescribe(tmp_path):
 def test_el_primer_sello_sigue_intacto():
     s = json.load(open("sellos/2026-12-22.json", encoding="utf-8"))
     assert s["estimaciones"]["2026-10"]["indice"] == 120.4 and s["estimaciones"]["2026-11"]["indice"] == 121.0
+
+
+def test_estado_para_la_web(tmp_path):
+    from pulso import estado
+    v, x = datos(.8)
+    R, f = modelo.fuera_de_muestra(v, x), tmp_path / "estado.json"
+    e = modelo.estimaciones(v, R)
+    sellos.sellar(v, e, tmp_path / "s", dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc))
+    m = pd.Period(next(iter(e)), "M")
+    v[m] = e[str(m)]["indice"]
+    k = sellos.marcador(v, tmp_path / "s", tmp_path / "m.csv")
+    d = estado.comercio(v, R, sellos.leer(tmp_path / "s"), k)
+    assert estado.guardar("comercio", d, f) and not estado.guardar("comercio", d, f)
+    s = json.loads(f.read_text())["comercio"]["sellos"]
+    assert s[0]["dentro"] == "sí" and "dato" not in s[1]
