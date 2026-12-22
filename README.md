@@ -2,6 +2,13 @@
 
 **El comercio mundial, un mes antes del dato oficial.** Cada estimación se guarda antes de que salga el dato y luego se publica si acertó o falló.
 
+[![Portada de la web: hilos de luz dorada y el panel con los modelos](docs/portada.webp)](https://aurumfx.github.io/pulso-macro/)
+
+### [Ver la web](https://aurumfx.github.io/pulso-macro/)
+Los 41 modelos probados, los números sellados, las estrategias y las reglas, en una sola página.
+
+Hecho por [Aurum Labs](https://aurumfxlabs.com/?utm_source=github&utm_medium=readme): macro, divisas, oro e índices en español. [Cuenta gratis](https://aurumfxlabs.com/auth/entrar?volver=%2Fdashboard%2F), sin tarjeta.
+
 *English summary below.*
 
 ![Panel del comercio mundial](panel.png)

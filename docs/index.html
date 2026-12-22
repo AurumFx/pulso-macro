@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Laboratorio abierto de Aurum Labs</title>
+<link rel="canonical" href="https://aurumfx.github.io/pulso-macro/">
+<meta property="og:type" content="website"><meta property="og:title" content="Laboratorio abierto de Aurum Labs"><meta property="og:description" content="Modelos que estiman la economía antes del dato oficial. Con los aciertos, los fallos y el código.">
+<meta property="og:url" content="https://aurumfx.github.io/pulso-macro/"><meta property="og:image" content="https://aurumfx.github.io/pulso-macro/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Modelos que estiman la economía antes del dato oficial. Con los aciertos, los fallos y el código.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0805;--panel:#14100c;--card:#1b1611;--line:#30281e;--ink:#f5f0e7;--mut:#b0a695;--gold:#e6b64e;--gold2:#8f6420;--no:#d98a6a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+#luz{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-2;background:radial-gradient(60% 45% at 78% 55%,#6b4a14 0,#1a1208 55%,#0b0805 100%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="luz" aria-hidden="true"></canvas>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:18px clamp(18px,4.6vw,64px);background:linear-gradient(#0b0805d9,#0b080500)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:17px;white-space:nowrap;min-height:44px}
+.logo svg{width:22px;height:18px}
+.top nav{display:flex;gap:30px;margin:0 auto}
+.top nav a{font-size:14px;text-decoration:none;padding:11px 0}
+.top nav a:hover{color:var(--gold)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:0 22px;border-radius:99px;border:0;background:#3a3227cc;text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
+.pill:hover{background:#4b4133}
+.pill.w{background:#fff;color:#17110a;padding-right:8px}
+.pill.w:hover{background:#ffeec9}
+.pill.w i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe3a1,#e0a738);font-style:normal;font-size:19px;font-weight:400;line-height:1}
+.esc{position:relative;min-height:100vh;min-height:100svh;padding:120px clamp(18px,4.6vw,64px) 60px;display:flex;flex-direction:column}
+.esc::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0b0805d0 0,#0b080599 30%,#0b080500 58%)}
+.esc>div{max-width:600px}
+.sig{display:flex;align-items:center;gap:12px;color:#e9dfca;font-size:15px;margin-bottom:20px}
+.sig::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--gold);flex:none}
+h1,.esc h2{font-weight:400;font-size:clamp(36px,4.6vw,62px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+.esc p.t{color:#cfc5b3;font-size:17px;max-width:50ch;margin-top:20px}
+.bot{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.ini{justify-content:center}
+@media(min-width:901px){.esc[data-e="2"]::before,.esc[data-e="3"]::before{background:none}}
+@media(max-width:900px){.top nav{display:none}.top{justify-content:space-between}
+.esc::before{background:linear-gradient(#0b0805e0 0,#0b0805a6 48%,#0b080500 72%)}
+.esc[data-e="3"]::before{background:linear-gradient(#0b0805e0 0,#0b080500 46%)}
+.ini{justify-content:flex-start}.top .pill{min-height:44px;padding:0 18px}}
+</style>
+<header class="top">
+ <a class="logo" href="#inicio"><svg viewBox="0 0 22 18" fill="none" stroke="#e6b64e" stroke-width="2.6" stroke-linecap="round"><path d="M2 16 7 2M8.5 16l5-14M15 16l5-14"/></svg>Aurum Labs</a>
+ <nav aria-label="Secciones"><a href="#modelos">Modelos</a><a href="#marcador">Marcador</a><a href="#estrategias">Estrategias</a><a href="#proyectos">Proyectos</a><a href="#reglas">Reglas</a><a href="#aurumlabs" style="color:var(--gold)">La web completa</a></nav>
+ <a class="pill" href="https://github.com/AurumFx/pulso-macro">GitHub</a>
+</header>
+
+<main>
+<section class="esc ini" data-e="0">
+ <div>
+  <p class="sig">Laboratorio abierto</p>
+  <h1 data-d>La economía, antes del dato oficial</h1>
+  <p class="t">Modelos que estiman comercio, inflación y precios de fábrica semanas antes de que se publiquen. Aquí están todos: los que aciertan y los que no pasaron la prueba.</p>
+  <div class="bot"><a class="pill w" href="#resumen">Entrar al laboratorio <i aria-hidden="true">+</i></a><a class="pill" href="https://github.com/AurumFx/pulso-macro">Ver el código</a></div>
+ </div>
+</section>
+
+<section class="esc" data-e="1">
+ <div>
+  <p class="sig">Números sellados</p>
+  <h2 data-d>Primero el número. Después, el dato.</h2>
+  <p class="t">Cada estimación se guarda con fecha y hora, y ya no se toca. Cuando sale el dato oficial se anota si acertó o falló.</p>
+  <dl class="sello">
+   <div><dt>Comercio mundial, octubre</dt><dd class="num">120,4</dd></div>
+   <div><dt>Rango del 80 %</dt><dd class="num">118,5 a 122,3</dd></div>
+   <div><dt>Septiembre, dato oficial</dt><dd class="num">119,7</dd></div>
+  </dl>
+ </div>
+</section>
+<style>
+.sello{display:flex;flex-wrap:wrap;gap:18px 34px;margin-top:30px}
+.sello dt{color:#cfc5b3;font-size:14px}.sello dd{font-size:23px;letter-spacing:-.02em;margin-top:2px}
+.sello div:first-child dd{color:var(--gold)}
+.abajo{justify-content:flex-end}
+.tres{display:grid;gap:12px;margin-top:26px;color:#e6dcc9;max-width:52ch}
+.tres li{padding-left:22px;position:relative}.tres li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+@media(max-width:900px){.abajo{justify-content:flex-start}}
+</style>
+
+<section class="esc abajo" data-e="2">
+ <div>
+  <p class="sig">Las reglas</p>
+  <h2 data-d>La nota de corte se pone antes del examen</h2>
+  <ul class="tres">
+   <li>El modelo solo estima meses que no ha visto.</li>
+   <li>Tiene que ganar en las dos mitades de la historia, no solo en una.</li>
+   <li>Tiene que seguir ganando sin 2008 ni la covid.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="esc" data-e="3">
+ <div>
+  <p class="sig">El balance</p>
+  <h2 data-d>41 modelos probados, 18 pasan</h2>
+  <p class="t">Los otros 23 también se enseñan, con el motivo. Un modelo que falla ahorra tiempo a quien iba a probar lo mismo.</p>
+ </div>
+</section>
+
+<style>
+.lab{position:relative;padding:min(30vh,280px) clamp(10px,3vw,40px) 70px;perspective:1600px}
+.pan{max-width:1200px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;display:grid;grid-template-columns:200px minmax(0,1fr);box-shadow:0 40px 120px #000c;transform-origin:50% 100%;scroll-margin-top:92px}
+.lat{border-right:1px solid var(--line);padding:22px 14px}
+.lat b{display:block;font-weight:500;padding:0 10px 16px}
+.tabs{display:grid;gap:4px}
+.tabs button{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:0 12px;border:0;background:none;border-radius:9px;font-size:15px;color:var(--mut);text-align:left;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);background:linear-gradient(90deg,#4a3818,#241b10)}
+.tabs svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-selected=true] svg{stroke:var(--gold)}
+.cuer{padding:22px clamp(14px,2vw,24px) 26px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-bottom:18px}
+.kpi div{padding:0 18px;border-left:1px solid var(--line)}.kpi div:first-child{border:0;padding-left:2px}
+.kpi dt{font-size:14px;color:var(--mut)}.kpi dd{font-size:27px;letter-spacing:-.03em;line-height:1.25}
+.box{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px}
+.avi{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;margin-bottom:14px;padding:12px 14px 12px 18px}
+.avi p span{display:block;font-size:14px;color:var(--mut)}.avi strong{font-weight:400;font-size:26px;color:var(--gold);letter-spacing:-.02em}
+.avi button{margin-left:auto;min-height:44px;padding:0 18px;border-radius:99px;background:none;border:1px solid var(--gold);color:var(--ink);font-size:15px}
+.avi button:hover{background:var(--gold);color:#17110a}
+.dos{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+h3{font-weight:500;font-size:17px;letter-spacing:-.01em}
+.s{color:var(--mut);font-size:14px;line-height:1.45;margin-top:3px}
+.esca{display:flex;align-items:flex-end;margin:22px 0 0;height:190px;padding-right:10px}
+.esca li{flex:1;position:relative;height:calc(var(--h)*1%);background:linear-gradient(#f0c871,#c4933a 45%,#7d571d)}
+.esca li::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:#ffe9b5}
+.esca li::after{content:"";position:absolute;left:100%;top:0;width:10px;height:100%;background:linear-gradient(#a87a2c,#4d3512);clip-path:polygon(0 0,100% 10px,100% 100%,0 100%);z-index:1}
+.esca b{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-weight:500;font-size:15px;padding-bottom:5px}
+.pie{display:flex;border-top:1px solid var(--line);padding:8px 10px 0 0}.pie li{flex:1;text-align:center;font-size:13px;line-height:1.25;color:var(--mut);padding:0 2px}
+.co{display:none;text-decoration:none}@media(max-width:600px){.lg{display:none}.co{display:inline}}
+.nov{display:grid;gap:16px;margin-top:16px}.nov li{padding-left:18px;position:relative;font-size:15px}
+.nov li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.pro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.pro button{display:flex;align-items:center;gap:10px;text-align:left;background:#221b13;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:64px;font-size:15px;line-height:1.25}
+.pro button:hover{border-color:var(--gold2)}.pro span{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.pro svg{width:16px;height:16px;margin-left:auto;flex:none;stroke:var(--gold);fill:none;stroke-width:1.8}
+@media(max-width:900px){
+.pan{display:block;border-radius:16px}.lat{border:0;border-bottom:1px solid var(--line);padding:10px;position:sticky;top:0;background:var(--panel);z-index:5;border-radius:16px 16px 0 0}.lat b{display:none}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none}.tabs button{width:auto;flex:none;padding:0 13px}.tabs svg{display:none}
+.kpi{grid-template-columns:1fr 1fr;gap:16px 0}.kpi div:nth-child(odd){border:0;padding-left:2px}
+.dos{grid-template-columns:minmax(0,1fr)}.pro{grid-template-columns:1fr 1fr}
+.avi button{margin-left:0}.pan{scroll-margin-top:12px}
+.top{position:absolute}}
+@media(max-width:430px){.pro{grid-template-columns:1fr}}
+</style>
+<section class="lab" data-e="4" id="lab">
+<div class="pan" id="pan">
+ <div class="lat"><b>Laboratorio</b>
+  <div class="tabs" role="tablist" aria-label="Laboratorio" id="tabs">
+   <button role="tab" id="t-resumen" data-v="resumen" aria-controls="v-resumen" aria-selected="true"><svg viewBox="0 0 18 18"><path d="M2.5 2.5h5v5h-5zM10.5 2.5h5v5h-5zM2.5 10.5h5v5h-5zM10.5 10.5h5v5h-5z"/></svg>Resumen</button>
+   <button role="tab" id="t-modelos" data-v="modelos" aria-controls="v-modelos" aria-selected="false" tabindex="-1"><svg viewBox="0 0 18 18"><path d="M2 13l4-5 3.5 3L16 4M12 4h4v4"/></svg>Modelos</button>
+   <button role="tab" id="t-marcador" data-v="marcador" aria-controls="v-marcador" aria-selected="false" tabindex="-1"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5"/><circle cx="9" cy="9" r="2.5"/></svg>Marcador</button>
+   <button role="tab" id="t-estrategias" data-v="estrategias" aria-controls="v-estrategias" aria-selected="false" tabindex="-1"><svg viewBox="0 0 18 18"><path d="M4 2v14M4 5h3v6H4M13 2v14M13 7h-3v5h3"/></svg>Estrategias</button>
+   <button role="tab" id="t-proyectos" data-v="proyectos" aria-controls="v-proyectos" aria-selected="false" tabindex="-1"><svg viewBox="0 0 18 18"><path d="M6 5L2 9l4 4M12 5l4 4-4 4"/></svg>Proyectos</button>
+   <button role="tab" id="t-reglas" data-v="reglas" aria-controls="v-reglas" aria-selected="false" tabindex="-1"><svg viewBox="0 0 18 18"><path d="M3 5l1.5 1.5L7 3.5M10 5h6M3 12l1.5 1.5L7 10.5M10 12h6"/></svg>Reglas</button>
+  </div>
+ </div>
+ <div class="cuer">
+
+ <div role="tabpanel" id="v-resumen" aria-labelledby="t-resumen">
+  <dl class="kpi num"><div><dt>Modelos probados</dt><dd>41</dd></div><div><dt>Pasan las reglas</dt><dd>18</dd></div><div><dt>Números sellados</dt><dd>2</dd></div><div><dt>Próximo dato</dt><dd id="prox">24 dic</dd></div></dl>
+  <div class="box avi"><p>Comercio mundial de octubre<span>Sellado el 22 de diciembre de 2026</span></p><strong class="num">120,4</strong><button data-ir="marcador">Ver el sello</button></div>
+  <div class="dos">
+   <div class="box"><h3>Cuánto error quita cada modelo</h3><p class="s">Error al cuadrado que se ahorra, en %, frente a usar solo la historia del dato. El mejor de cada zona, sin contar los casi mecánicos.</p>
+    <ol class="esca num" id="esca"></ol><ol class="pie" id="pie"></ol></div>
+   <div class="box"><h3>Lo último</h3><ul class="nov">
+    <li>Primeros dos sellos guardados<p class="s">Octubre y noviembre del comercio mundial, el 22 de diciembre.</p></li>
+    <li>El código ya es público<p class="s">Pulso macro está en GitHub, con pruebas automáticas.</p></li>
+    <li>Cuatro modelos se quedan fuera<p class="s">Exportaciones, industria, salarios y vacantes: no se publican.</p></li></ul></div>
+  </div>
+  <div class="box"><h3>Proyectos</h3><div class="pro" id="pro"></div></div>
+ </div>
+
+<style>
+.vt{margin-bottom:16px}.vt h3{font-size:24px;font-weight:400;letter-spacing:-.025em}.vt .s{max-width:62ch;font-size:15px}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.fil button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:none;font-size:15px;color:var(--mut)}
+.fil button[aria-pressed=true]{background:var(--ink);color:#17110a;border-color:var(--ink)}
+.fil select,.fil input{min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-size:16px}.fil input{flex:1 1 180px}.fil input::placeholder{color:#978c7a}
+.mod{border-top:1px solid var(--line)}
+.mod details{border-bottom:1px solid var(--line)}
+.mod summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) 150px 92px;gap:14px;align-items:center;padding:12px 4px;min-height:52px}
+.mod summary::-webkit-details-marker{display:none}.mod summary:hover{background:#1f1811}
+.mod .n{color:#978c7a;font-size:14px}.mod .c{color:var(--mut);font-size:14px;display:block;line-height:1.35}
+.bar{display:flex;align-items:center;gap:9px;font-size:14px;white-space:nowrap}.bar i{height:7px;border-radius:2px;background:var(--gold);width:calc(var(--w)*.86px)}
+.st{font-size:14px;text-align:right}.st.si{color:var(--gold)}.st.no{color:var(--no)}.st.du{color:#cfc5b3}
+.mod p.x{padding:0 4px 16px 52px;color:#d8cebc;font-size:15px;max-width:74ch}
+@media(max-width:700px){.mod summary{grid-template-columns:26px minmax(0,1fr) auto;gap:10px}.mod .bar{display:none}.mod p.x{padding-left:40px}}
+</style>
+ <div role="tabpanel" id="v-modelos" aria-labelledby="t-modelos" hidden>
+  <div class="vt"><h3>Los 41 modelos</h3><p class="s">Toca uno para ver qué hace y por qué pasó o no.</p></div>
+  <div class="fil"><button data-f="" aria-pressed="true">Todos</button><button data-f="si" aria-pressed="false">Pasan</button><button data-f="no" aria-pressed="false">No pasan</button>
+   <select id="cat" aria-label="Tema"><option value="">Todos los temas</option><option>Precios</option><option>Comercio e industria</option><option>Bonos y mercados</option><option>Ciclo y empleo</option></select>
+   <input id="bus" type="search" placeholder="Buscar país o dato" aria-label="Buscar país o dato"></div>
+  <div class="mod num" id="mod"></div><p class="s" id="cuenta" aria-live="polite" style="margin-top:12px"></p>
+ </div>
+
+<style>
+.tb{width:100%;border-collapse:collapse;font-size:15px}.tb th{text-align:left;font-weight:400;color:var(--mut);font-size:14px;padding:8px 10px 8px 0}.tb td{padding:12px 10px 12px 0;border-top:1px solid var(--line);vertical-align:top}
+.gr{width:100%;height:250px;display:block;margin-top:14px}.gr text{font:13px Geist,sans-serif;fill:#b0a695}
+.ley{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mut);margin-top:10px}.ley i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:7px}
+.mm{display:grid;gap:14px}
+.hash{overflow-wrap:anywhere;color:#d8cebc}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack tr:first-child{border:0;padding-top:0}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:125px minmax(0,1fr)}.stack td::before{content:attr(data-l);color:var(--mut);font-size:14px}}
+</style>
+ <div role="tabpanel" id="v-marcador" aria-labelledby="t-marcador" hidden>
+  <div class="vt"><h3>Marcador</h3><p class="s">Aquí se ve si los números sellados aciertan. Cuenta la primera publicación del dato, aunque luego se revise.</p></div>
+  <div class="mm">
+  <div class="box"><table class="tb stack num"><thead><tr><th>Mes</th><th>Sellado</th><th>Rango del 80 %</th><th>Frente a un año antes</th><th>Dato oficial</th></tr></thead><tbody>
+   <tr><td data-l="Mes">Octubre de 2026</td><td data-l="Sellado" style="color:var(--gold)">120,4</td><td data-l="Rango del 80 %">118,5 a 122,3</td><td data-l="En un año">+9,2 %</td><td data-l="Dato oficial"><span id="of">Sale el 24 de diciembre a las 12:00</span></td></tr>
+   <tr><td data-l="Mes">Noviembre de 2026</td><td data-l="Sellado" style="color:var(--gold)">121,0</td><td data-l="Rango del 80 %">119,1 a 122,9</td><td data-l="En un año">+8,4 %</td><td data-l="Dato oficial">Pendiente</td></tr></tbody></table>
+   <p class="s" style="margin-top:10px">Índice de volumen, 2021 = 100.</p></div>
+  <div class="dos" style="margin:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+   <div class="box"><h3>El comercio mundial está en máximos</h3><p class="s">Dato oficial desde 2022 y los dos meses estimados.</p><svg class="gr" id="g1" role="img" aria-label="Volumen del comercio mundial de 2022 a septiembre de 2026, de 103,3 a 119,7, con estimaciones de 120,4 y 121,0"></svg><p class="ley"><span><i style="background:#f5f0e7"></i>Oficial</span><span><i style="background:var(--gold)"></i>Estimado, con su rango</span></p></div>
+   <div class="box"><h3>En 2026 el modelo se pasa por arriba</h3><p class="s">Cambio en dos meses, en %. Fuera de muestra, con datos ya revisados.</p><svg class="gr" id="g2" role="img" aria-label="Cambio real en dos meses frente al estimado por el modelo desde 2024"></svg><p class="ley"><span><i style="background:#6d6354"></i>Lo que pasó</span><span><i style="background:var(--gold)"></i>Lo que decía el modelo</span></p></div>
+  </div>
+  <div class="box"><h3>Cómo le ha ido desde 2008</h3><p class="s" style="font-size:15px;max-width:75ch">En 225 meses acertó si el comercio subía o bajaba el 74 % de las veces. Desde 2022 su error típico es de 1,15 puntos; suponer que nada cambia da 1,39.</p>
+   <p class="s" style="margin-top:12px">Huella del archivo sellado (sha256), para comprobar que no ha cambiado:</p><p class="s hash">69e6c724eccb45b24135703d1d6eedf21c7a59901dffab684889ceb976f6c58d</p></div>
+  </div>
+ </div>
+
+ <div role="tabpanel" id="v-estrategias" aria-labelledby="t-estrategias" hidden>
+  <div class="vt"><h3>Estrategias a examen</h3><p class="s">Que un modelo mida bien la economía no significa que sirva para operar. Probamos cinco ideas con el pulso del comercio mundial y ninguna pasa todas las reglas.</p></div>
+  <div class="box"><table class="tb stack num"><thead><tr><th>Idea</th><th>Sharpe</th><th>Estando siempre dentro</th><th>Veredicto</th></tr></thead><tbody id="est"></tbody></table>
+  <p class="s" style="margin-top:14px;max-width:80ch">Sharpe: rentabilidad por cada unidad de riesgo, de 2015 a noviembre de 2026, con costes. Son resultados simulados con datos pasados. No es una recomendación de inversión.</p></div>
+ </div>
+
+<style>
+.fic{display:grid;gap:14px}
+.fic article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 30px}
+.fic h3{font-size:21px;font-weight:400;letter-spacing:-.02em}.fic p{color:#d8cebc;font-size:15px;margin-top:6px;max-width:60ch}
+.fic .st{text-align:left;display:block;margin-bottom:4px}
+pre{margin:0;background:#0b0805;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:#eadfc9}
+.fic .pill{margin-top:16px}.cop{margin-top:10px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:none;font-size:15px}.cop:hover{border-color:var(--gold)}
+.reg{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.reg p{color:#d8cebc;font-size:15px;margin-top:8px}
+@media(max-width:800px){.fic article{grid-template-columns:minmax(0,1fr)}}
+</style>
+ <div role="tabpanel" id="v-proyectos" aria-labelledby="t-proyectos" hidden>
+  <div class="vt"><h3>Proyectos</h3><p class="s">Lo que ya se puede descargar y lo que viene.</p></div>
+  <div class="fic">
+   <article class="box"><div><span class="st si">Abierto</span><h3>Pulso macro</h3><p>Estima el comercio mundial con las exportaciones de Corea, China y Japón, que salen semanas antes que el dato oficial. Se actualiza solo cada mes y no necesita ninguna clave.</p><a class="pill w" href="https://github.com/AurumFx/pulso-macro">Abrir en GitHub <i aria-hidden="true">+</i></a></div>
+    <div><pre id="cod">git clone https://github.com/AurumFx/pulso-macro
+cd pulso-macro
+python3 -m pip install -r requirements.txt
+python3 -m pulso --ver</pre><button class="cop" id="cop">Copiar los comandos</button></div></article>
+   <article class="box"><div><span class="st du">En preparación</span><h3>¿Aguanta tu stop?</h3><p>Pones un stop y te dice con qué probabilidad lo salta un dato importante, según lo que pasó otras veces.</p></div><div><p>Primera prueba con 20 pips en EUR/USD: el día de la Fed el stop salta el 52 % de las veces, frente al 5 % de un momento normal. Falta la validación completa con velas de un minuto.</p></div></article>
+   <article class="box"><div><span class="st du">Sin publicar todavía</span><h3>Libro de modelos 15 a 55</h3><p>El código de los 41 modelos de esta página. Las fichas ya están aquí.</p></div><div><p>Los siguientes candidatos son los de precios de fábrica e importación de Alemania, zona euro, Suecia, Canadá y Japón.</p></div></article>
+   <article class="box"><div><span class="st du">Sin publicar todavía</span><h3>Panel de un activo</h3><p>Un script que resume en una lámina el historial de precios de cualquier activo.</p></div><div><p>Funciona con un archivo de precios en CSV.</p></div></article>
+  </div>
+ </div>
+
+ <div role="tabpanel" id="v-reglas" aria-labelledby="t-reglas" hidden>
+  <div class="vt"><h3>Reglas</h3><p class="s">Se escriben antes de ver los resultados y después no se cambian.</p></div>
+  <div class="reg">
+   <div class="box"><h3>Menos error, y no por suerte</h3><p>El error al cuadrado tiene que bajar al menos un 10 % frente a usar solo la historia del propio dato. Un test estadístico (Clark-West) debe dar p por debajo de 0,05.</p></div>
+   <div class="box"><h3>En las dos mitades</h3><p>Si solo funciona en una época, no pasa. Cuando hay varios países, tiene que mejorar en al menos dos de cada tres.</p></div>
+   <div class="box"><h3>Sin las grandes crisis</h3><p>Se repite la prueba sin 2008-09 ni la covid. Muchos modelos solo parecen buenos porque aciertan en un choque enorme.</p></div>
+   <div class="box"><h3>Meses que no ha visto</h3><p>En cada fecha, el modelo solo usa los meses anteriores. Los datos del pasado están revisados; por eso importan los sellos, que sí son en tiempo real.</p></div>
+   <div class="box"><h3>Los fallos se quedan</h3><p>Nada se borra del marcador. Si un modelo deja de acertar, se verá aquí.</p></div>
+   <div class="box"><h3>Para operar, más exigencia</h3><p>Una estrategia necesita un Sharpe de 0,5 o más fuera de muestra, caídas menores del 30 % y ganar a estar siempre dentro, entre otras condiciones.</p></div>
+  </div>
+  <p class="s" style="margin-top:14px;max-width:80ch">Son las reglas de los modelos 51 a 55. Los anteriores siguen la misma idea, con los umbrales adaptados a cada tipo de modelo.</p>
+ </div>
+ </div>
+</div>
+</section>
+<style>
+.web{position:relative;background:linear-gradient(#0b080500,#1c1408 18%,#1c1408);padding:90px clamp(18px,4.6vw,64px) 90px;scroll-margin-top:0;overflow:clip}
+.web .in{max-width:1200px;margin:auto}
+.web .cab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 60px;align-items:end;margin-bottom:38px}
+.web h2{font-weight:400;font-size:clamp(34px,4.3vw,56px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+.web .cab p{color:#d8cebc;font-size:17px;max-width:48ch}
+.cap{display:block;border:1px solid #5d4720;border-radius:16px;overflow:hidden;box-shadow:0 30px 90px #000a;background:#090909}
+.cap img{display:block;width:100%;height:auto}
+.web figcaption{color:var(--mut);font-size:14px;margin-top:10px}.web figure{margin:0}
+.pla{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.pla>div{border-radius:16px;padding:26px clamp(18px,2.4vw,32px) 28px;display:flex;flex-direction:column;align-items:flex-start}
+.pla .g{background:var(--gold);color:#17110a}.pla .p{border:1px solid #5d4720}
+.pla h3{font-size:18px}.pla .eu{font-size:42px;letter-spacing:-.04em;line-height:1.15;margin:4px 0 14px}.pla .eu small{font-size:16px;letter-spacing:0}
+.pla ul{display:grid;gap:8px;font-size:16px;line-height:1.4;margin-bottom:24px}.pla li{padding-left:20px;position:relative}
+.pla li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:currentColor}
+.pla .pill{margin-top:auto}.pla .g .pill{background:#17110a;color:#fff}.pla .g .pill:hover{background:#3a2a10}
+@media(max-width:800px){.web{padding-block:70px}.web .cab,.pla{grid-template-columns:minmax(0,1fr)}.cap{overflow-x:auto}.cap img{width:760px;max-width:none}}
+</style>
+<section class="web" id="aurumlabs">
+ <div class="in">
+  <div class="cab"><h2>Aquí medimos la economía. En Aurum Labs la llevamos a tus mercados.</h2><p>Divisas, oro, índices y acciones en español. Entras por la mañana y ves qué ha pasado, qué dato viene y qué piensa el equipo de IA de cada mercado.</p></div>
+  <figure><a class="cap" href="https://aurumfxlabs.com/?utm_source=github&amp;utm_medium=laboratorio" aria-label="Abrir aurumfxlabs.com"><img src="aurum-labs.jpg" width="1440" height="745" loading="lazy" alt="Inicio de Aurum Labs: resumen del día, régimen de mercado, próximo dato, precios y sesgo de cada mercado"></a><figcaption>El Inicio de Aurum Labs el 22 de diciembre de 2026.</figcaption></figure>
+  <div class="pla">
+   <div class="g"><h3>Cuenta gratis</h3><p class="eu">0 € <small>para siempre, sin tarjeta</small></p><ul><li>El Inicio, con 49 mercados en un gráfico</li><li>Noticias explicadas y calendario económico</li><li>El resumen de cada sesión del AURUM Floor</li><li>La Academia y tu diario de operaciones</li></ul><a class="pill" href="https://aurumfxlabs.com/auth/entrar?volver=%2Fdashboard%2F">Crear cuenta gratis</a></div>
+   <div class="p"><h3>Suscripción</h3><p class="eu">29 € <small>al mes, sin permanencia</small></p><ul><li>El AURUM Floor completo: escenarios, notas y marcador</li><li>Más de 800 gráficos macro explicados</li><li>Laboratorios de divisas, oro, acciones y riesgo</li><li>Alertas y grupo privado de Telegram</li></ul><a class="pill" href="https://aurumfxlabs.com/planes/">Ver los planes</a><p class="s" style="margin-top:12px">Si en 30 días no te encaja, se devuelve el primer pago.</p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<style>
+footer{position:relative;border-top:1px solid var(--line);background:var(--bg);padding:44px clamp(18px,4.6vw,64px) 60px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px 60px;font-size:15px;color:var(--mut)}
+footer h2{font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.12;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+footer a{color:var(--ink);display:inline-block;padding:8px 0}footer ul{display:flex;flex-wrap:wrap;gap:0 24px}
+@media(max-width:800px){footer{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer>
+ <div><h2>Si encuentras un fallo, dilo. Para eso es abierto.</h2><ul style="margin-top:16px"><li><a href="https://github.com/AurumFx/pulso-macro/issues">Avisar en GitHub</a></li><li><a href="https://aurumfxlabs.com/?utm_source=github&amp;utm_medium=laboratorio">aurumfxlabs.com</a></li></ul></div>
+ <div><p>Datos de comercio: <a href="https://www.cpb.nl/en/world-trade-monitor" style="padding:0">CPB World Trade Monitor</a> y <a href="https://data-explorer.oecd.org/" style="padding:0">OCDE</a> (CC BY 4.0). Ninguno participa en este proyecto ni lo respalda.</p><p style="margin-top:12px">Contenido educativo. No es asesoramiento financiero.</p></div>
+</footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const es=(x,d=1)=>x.toFixed(d).replace('.',',').replace('-','−');
+
+/* ---------- contenido ---------- */
+const P='Precios',C='Comercio e industria',B='Bonos y mercados',K='Ciclo y empleo';
+// número, nombre, zona, tema, estado, mejora %, cifra corta, explicación
+const M=[
+[51,'Comercio mundial','Mundo',C,'si',45,'','Usa las exportaciones de Corea, China y Japón, que salen semanas antes. Sin 2008 ni la covid mejora un 30 %. Es el primero con código público.'],
+[43,'Precios industriales de Suecia','Suecia',P,'si',54,'','Electricidad mayorista y petróleo en coronas. Mejora un 49 % hasta 2016 y un 55 % desde 2017.'],
+[19,'IPC de Estados Unidos','EE. UU.',P,'si',50,'','La gasolina semanal adelanta la inflación del mes. Gana en las dos mitades.'],
+[45,'Precios de importación de Alemania','Alemania',P,'si',49,'','Petróleo en euros y cambio del euro contra el dólar. Sin 2022 mejora aún más, un 58 %.'],
+[46,'Precios industriales de Canadá','Canadá',P,'si',44,'','Petróleo en dólares canadienses y tipo de cambio.'],
+[34,'IPC de Canadá','Canadá',P,'si',36,'','La gasolina mayorista en dólares canadienses adelanta el dato del mes.'],
+[48,'Precios de producción de Japón','Japón',P,'si',28,'','Petróleo en yenes y cambio del yen. Va mejor en los últimos años.'],
+[38,'Precios industriales de Alemania','Alemania',P,'si',27,'','Electricidad mayorista y petróleo en euros. Sin 2022 mejora un 21 %.'],
+[39,'Precios industriales de la zona euro','Zona euro, Francia, Italia, España y Países Bajos',P,'si',25,'','La misma receta que en Alemania. Mejora en los cinco casos.'],
+[36,'Inflación de Suecia con tipos fijos','Suecia',P,'si',18,'','Electricidad mayorista. Casi no aportaba antes de 2017; la ventaja es reciente.'],
+[32,'Precios de los alimentos a seis meses','12 países',P,'si',18,'','El índice mundial de la FAO, en la moneda de cada país. Mejora en los doce.'],
+[25,'IPC en Europa','7 economías',P,'si',5,'','Petróleo en moneda local. La mejora es pequeña pero constante: gana en 6 de 7.'],
+[49,'Precios de importación de Japón','Japón',P,'si',83,'','Casi mecánico: el índice ya contiene el precio del petróleo. Su valor es tenerlo semanas antes.'],
+[47,'Materias primas de Canadá','Canadá',P,'si',71,'','Casi mecánico: el índice contiene el crudo. Su valor es el adelanto.'],
+[41,'Carburantes en el IPC','6 economías del euro',P,'si',48,'','Gasolina en euros. También es casi mecánico, pero llega antes que el dato.'],
+[20,'Pendiente y carry de bonos','G10',B,'si',null,'Sharpe 0,37','La pendiente de la curva anticipa el bono a un año en 9 de 11 países. El carry entre países está plano desde 2020.'],
+[26,'Tendencia en bonos','G10',B,'si',null,'Sharpe 0,39','Pasa por poco. Junto al carry de bonos, la mezcla da un Sharpe de 0,54 con una caída máxima del 13 %.'],
+[55,'Vacantes de empleo','EE. UU., Canadá y Reino Unido',K,'du',79,'','Cumple las reglas, pero no nos fiamos: la referencia era floja, solo hay 52 meses y en EE. UU. pierde contra suponer que nada cambia.'],
+[52,'Exportaciones del G10','4 zonas',C,'no',17,'','Mejora en total, pero sin las crisis empeora un 6 %.'],
+[53,'Producción industrial','Mundo y 5 economías',C,'no',21,'','Todo el acierto viene de las crisis. Sin ellas, nada.'],
+[54,'Salarios de Estados Unidos','EE. UU.',K,'no',8,'','Impuestos retenidos cada día por el Tesoro. No llega al 10 % y sin crisis empeora.'],
+[33,'Producción industrial de Alemania','Alemania',C,'no',34,'','Peaje de los camiones. No pasa por poco: con 2020 dentro el resultado no es sólido, y de 2013 a 2019 casi no aportaba.'],
+[44,'Precios industriales de Noruega','Noruega',P,'no',33,'','Funcionaba antes de 2017. Desde entonces empeora un 6 %.'],
+[40,'De la fábrica al IPC de bienes','6 economías',P,'no',21,'','Solo funciona en el repunte de 2021 a 2023.'],
+[42,'Energía del hogar en el IPC','Zona euro',P,'no',8,'','Las tarifas reguladas y los contratos fijos amortiguan el precio mayorista.'],
+[50,'IPC general de la zona euro','Zona euro',P,'no',5,'','Desde 2017 la mejora es solo del 1 %.'],
+[35,'IPC del Reino Unido','Reino Unido',P,'no',4.5,'','Desde 2018 manda el tope de energía del regulador, y el carburante aporta poco.'],
+[37,'IPC de Noruega','Noruega',P,'no',3,'','Una sola zona eléctrica no representa la factura del país.'],
+[15,'Prima a plazo','EE. UU.',B,'no',null,'','La réplica coincide con la de la Fed de Nueva York, pero no predice.'],
+[16,'Riesgo de caída del PIB','EE. UU.',K,'no',13,'','Mejora un 13 %, pero puede ser casualidad.'],
+[17,'PIB en tiempo real','EE. UU.',K,'no',13,'','Sin la pandemia, la mejora puede ser casualidad.'],
+[18,'Carry del dólar','G10',B,'no',null,'Sharpe −0,20','Funcionó durante décadas. Desde 2013 pierde.'],
+[21,'Prima de volatilidad en bolsa','EE. UU.',B,'no',null,'','Muy bueno hasta 2012 y roto desde 2013.'],
+[22,'La bolsa antes de la Fed','EE. UU.',B,'no',null,'','El efecto se ve desde 2015, pero no es sólido en toda la muestra.'],
+[23,'Bonos alrededor de las subastas','EE. UU.',B,'no',null,'','El bono a 10 años no pasa por poco. En otros plazos sí se ve.'],
+[24,'Gestión por volatilidad','EE. UU.',B,'no',null,'Caída −22 %','No gana más, pero la peor caída desde 2000 baja del 62 % al 22 %.'],
+[27,'Valor en bonos','G10',B,'no',null,'','No se distingue del azar.'],
+[28,'Recesión según la curva de tipos','G10',K,'no',null,'','No mejora la frecuencia histórica. Falla en Japón, Suiza e Italia.'],
+[29,'Termómetro del ciclo','G10',K,'no',null,'','Ve 24 de 46 recesiones antes que el PIB, con un 39 % de falsas alarmas.'],
+[30,'Regla de Sahm','G10',K,'no',null,'','No se sostiene entre países: detecta 20 de 41 recesiones, con un 59 % de falsas alarmas.'],
+[31,'Paro de EE. UU. con peticiones semanales','EE. UU.',K,'no',null,'','Sin la covid es peor que mirar el paro anterior.']];
+const E=[
+['Bono de EE. UU. a 7-10 años, al revés que el comercio','0,84','0,14','No pasa. Se seguirá sin dinero desde enero de 2027','du'],
+['Cobre contra oro','0,65','−0,26','No pasa','no'],
+['Bolsa de EE. UU., solo comprada','0,39','0,79','No pasa: es mejor no salir','no'],
+['Cobre','0,06','0,14','No pasa','no'],
+['AUD, NZD y CAD contra JPY y CHF','−0,52','−0,24','No pasa','no']];
+const barras=[['Suecia',54],['EE. UU.',50],['Alemania',49],['Mundo',45],['Canadá',44],['Japón',28],['Zona euro',25]];
+$('#esca').innerHTML=barras.map(b=>`<li style="--h:${b[1]/54*86}"><b>${b[1]}</b></li>`).join('');
+const corto={Suecia:'Suec.','EE. UU.':'EE.UU.',Alemania:'Alem.','Canadá':'Can.','Zona euro':'Euro'};
+$('#pie').innerHTML=barras.map(b=>`<li><span class="lg">${b[0]}</span><abbr class="co" title="${b[0]}">${corto[b[0]]||b[0]}</abbr></li>`).join('');
+$('#pro').innerHTML=[['Pulso macro','Abierto'],['¿Aguanta tu stop?','En preparación'],['Libro de modelos','Fichas listas'],['Panel de un activo','Sin publicar']].map(p=>`<button data-ir="proyectos"><div>${p[0]}<span>${p[1]}</span></div><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>`).join('');
+$('#est').innerHTML=E.map(e=>`<tr><td data-l="Idea">${e[0]}</td><td data-l="Sharpe">${e[1]}</td><td data-l="Siempre dentro">${e[2]}</td><td data-l="Veredicto" class="st ${e[4]}" style="text-align:left"><span>${e[3]}</span></td></tr>`).join('');
+const EST={si:'Pasa',no:'No pasa',du:'En duda'};
+let filtro='';
+const llano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function modelos(){
+ const c=$('#cat').value,q=llano($('#bus').value.trim());
+ const l=M.filter(m=>(!filtro||(filtro==='no'?m[4]==='no':m[4]!=='no'))&&(!c||m[3]===c)&&(!q||llano(m.join(' ')).includes(q)));
+ $('#mod').innerHTML=l.map(m=>`<details><summary><span class="n">${m[0]}</span><span>${m[1]}<span class="c">${m[2]}</span></span><span class="bar">${m[5]!=null?`<i style="--w:${m[5]};${m[4]==='si'?'':'background:#7a6e5c'}"></i>${es(m[5],m[5]%1?1:0)} %`:m[6]}</span><span class="st ${m[4]}">${EST[m[4]]}</span></summary><p class="x">${m[7]}${m[5]!=null?` <span style="color:var(--mut)">Error al cuadrado: ${es(m[5],m[5]%1?1:0)} % menos.</span>`:m[6]?` <span style="color:var(--mut)">${m[6]}.</span>`:''}</p></details>`).join('')||'<p class="s" style="padding:20px 4px">No hay ninguno con ese filtro. Prueba con otro país o quita el tema.</p>';
+ $('#cuenta').textContent=l.length===1?'1 modelo':l.length+' modelos';
+}
+$$('.fil button').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;$$('.fil button').forEach(x=>x.setAttribute('aria-pressed',x===b));modelos()});
+$('#cat').onchange=$('#bus').oninput=modelos;modelos();
+$('#cop').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#cod').textContent);b.textContent='Copiado'}catch{b.textContent='Selecciónalo y cópialo a mano'}setTimeout(()=>b.textContent='Copiar los comandos',2200)};
+if(Date.now()>Date.UTC(2026,11,24,11)){$('#of').textContent='Publicado el 24 de diciembre; falta anotarlo';$('#prox').textContent='Enero'}
+
+/* ---------- gráficos del marcador ---------- */
+const niv=[103.3,103.2,101.1,101.9,103.8,103.7,103.8,104.1,104.8,104.1,102.3,101.4,101.6,101.5,103.3,101.6,102.5,102,102.1,102.5,102.4,103.6,102.4,103.5,103,104.6,103.2,104.4,104.5,105.1,105,106.7,105.9,106.6,106.6,106.9,107.2,108.1,110.4,108.9,109,108.4,110.2,109.9,111.1,110.2,111.6,112,115,116.4,113.3,114.1,114.6,116.7,116.8,116.9,119.7];
+const cam=[[.5,1.6],[1.1,.4],[.2,-.7],[-.2,-.6],[1.2,1],[.7,.4],[.5,-.2],[1.6,.8],[.9,1],[-.1,.3],[.6,-.6],[.2,.1],[.5,-.6],[1.1,.6],[3,1.1],[.8,1.2],[-1.2,-.1],[-.5,.4],[1.1,.3],[1.4,.3],[.8,.7],[.3,-.2],[.4,.3],[1.6,1.3],[3,3.8],[3.9,5],[-1.5,1.8],[-2,.9],[1.1,2.3],[2.2,3.8],[1.9,2],[.2,1.1],[2.5,3.1]];
+function g1(){const s=$('#g1'),w=s.clientWidth,h=250;if(!w)return;const n=niv.length+2,x=i=>32+i*(w-50)/(n-1),y=v=>h-26-(v-100)/(124-100)*(h-44);
+ let o='';for(const v of[100,105,110,115,120])o+=`<path d="M32 ${y(v)}H${w-6}" stroke="#30281e"/><text x="0" y="${y(v)+4}">${v}</text>`;
+ for(let a=0;a<5;a++)o+=`<text x="${x(a*12)}" y="${h-4}">${2022+a}</text>`;
+ const e=[[120.4,118.5,122.3],[121,119.1,122.9]],k=niv.length;
+ e.forEach((q,i)=>o+=`<path d="M${x(k+i)} ${y(q[1])}V${y(q[2])}" stroke="#e6b64e" stroke-opacity=".4" stroke-width="7"/>`);
+ o+=`<path d="M${niv.map((v,i)=>x(i)+' '+y(v)).join('L')}" fill="none" stroke="#f5f0e7" stroke-width="2.2" stroke-linejoin="round"/><path d="M${x(k-1)} ${y(niv[k-1])}L${x(k)} ${y(120.4)}L${x(k+1)} ${y(121)}" fill="none" stroke="#e6b64e" stroke-width="2.2" stroke-dasharray="4 3"/>`;
+ e.forEach((q,i)=>o+=`<circle cx="${x(k+i)}" cy="${y(q[0])}" r="4" fill="#e6b64e"/>`);
+ o+=`<text x="${x(k-1)-10}" y="${y(119.7)-8}" text-anchor="end" style="fill:#f5f0e7">Sept: 119,7</text>`;s.innerHTML=o}
+function g2(){const s=$('#g2'),w=s.clientWidth,h=250;if(!w)return;const n=cam.length,x=i=>30+(i+.5)*(w-36)/n,y=v=>h-26-(v+2.6)/(5.6+2.6)*(h-40),a=(w-36)/n*.62;
+ let o='';for(const v of[-2,0,2,4])o+=`<path d="M30 ${y(v)}H${w-6}" stroke="${v?'#30281e':'#6d6354'}"/><text x="0" y="${y(v)+4}">${v<0?'−'+-v:v}</text>`;
+ [2024,2025,2026].forEach((t,i)=>o+=`<text x="${x(i*12)-a/2}" y="${h-4}">${t}</text>`);
+ cam.forEach((c,i)=>o+=`<rect x="${x(i)-a/2}" width="${a}" y="${Math.min(y(0),y(c[0]))}" height="${Math.abs(y(0)-y(c[0]))}" fill="#6d6354"/>`);
+ o+=`<path d="M${cam.map((c,i)=>x(i)+' '+y(c[1])).join('L')}" fill="none" stroke="#e6b64e" stroke-width="2"/>`+cam.map((c,i)=>`<circle cx="${x(i)}" cy="${y(c[1])}" r="2.6" fill="#e6b64e"/>`).join('');s.innerHTML=o}
+const obs=new ResizeObserver(()=>{g1();g2()});obs.observe($('#g1'));
+
+/* ---------- pestañas ---------- */
+const V=['resumen','modelos','marcador','estrategias','proyectos','reglas'];
+function ver(v){V.forEach(k=>{const b=$('#t-'+k),s=k===v;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1;$('#v-'+k).hidden=!s;if(s){const t=$('#tabs');t.scrollLeft=b.offsetLeft-t.offsetLeft-20}})}
+function ir(v,suave=true){ver(v);$('#pan').scrollIntoView({behavior:suave&&!quieto?'smooth':'auto',block:'start'})}
+function ruta(suave){const v=location.hash.slice(1);if(V.includes(v))ir(v,suave);else if(v==='inicio')scrollTo({top:0})}
+$$('#tabs button').forEach(b=>{b.onclick=()=>{const y=$('#pan').getBoundingClientRect().top;ver(b.dataset.v);try{history.replaceState(null,'','#'+b.dataset.v)}catch{}if(y<0)$('#pan').scrollIntoView({behavior:'auto'})};
+ b.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const n=V[(V.indexOf(b.dataset.v)+d+V.length)%V.length];$('#t-'+n).click();$('#t-'+n).focus()}});
+$$('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
+$$('a[href^="#"]').forEach(a=>a.onclick=e=>{const v=a.hash.slice(1);if(location.hash==='#'+v){e.preventDefault();ruta(true)}});
+addEventListener('hashchange',()=>ruta(true));
+
+/* ---------- títulos que se descifran ---------- */
+if(!quieto){const abc='ABCDEFGHKLMNPRSTUVXYZabcdefghkmnprstuvxyz0123456789';
+ const mira=new IntersectionObserver(l=>l.forEach(i=>{if(!i.isIntersecting)return;mira.unobserve(i.target);const h=i.target,t=h.textContent,t0=performance.now();h.setAttribute('aria-label',t);h.style.minHeight=h.offsetHeight+'px';
+  const paso=n=>{const k=Math.min(1,(n-t0)/900),c=Math.floor(k*t.length);if(k<1){h.innerHTML=t.slice(0,c)+`<span style="opacity:.42">${[...t.slice(c,c+12)].map(x=>x===' '?' ':abc[Math.random()*abc.length|0]).join('')}</span><span style="opacity:0">${t.slice(c+12)}</span>`;requestAnimationFrame(paso)}else{h.textContent=t;h.style.minHeight=''}};requestAnimationFrame(paso)}),{threshold:.4});
+ $$('[data-d]').forEach(h=>mira.observe(h))}
+
+/* ---------- la luz: hilos con forma propia en cada pantalla ---------- */
+const cv=$('#luz'),gl=cv.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'low-power'});
+const secs=$$('[data-e]'),pan=$('#pan');
+function inclina(){const r=pan.getBoundingClientRect(),k=innerWidth>900&&!quieto?Math.max(0,Math.min(1,(r.top-innerHeight*.16)/(innerHeight*.75))):0;pan.style.transform=k?`rotateX(${(k*16).toFixed(2)}deg)`:'none'}
+if(gl){
+ const movil=innerWidth<700,N=movil?260:430,SEG=movil?70:96,Q=14;
+ const VS=`#version 300 es
+ precision highp float;
+ layout(location=0) in vec2 ts;layout(location=1) in vec4 a0;layout(location=2) in vec4 a1;layout(location=3) in vec4 a2;layout(location=4) in vec4 a3;layout(location=5) in vec4 a4;layout(location=6) in vec4 a5;layout(location=7) in vec4 a6;layout(location=8) in vec3 sd;
+ uniform float A,T,H,W,G,sal;uniform vec2 fin;out float v;out vec4 c;
+ vec2 p[14];
+ vec2 B(float t){float u=clamp(t,0.,.9999)*11.;int i=int(u);float f=u-float(i),g=1.-f;return (g*g*g*p[i]+(3.*f*f*f-6.*f*f+4.)*p[i+1]+(-3.*f*f*f+3.*f*f+3.*f+1.)*p[i+2]+f*f*f*p[i+3])/6.;}
+ void main(){p[0]=a0.xy;p[1]=a0.zw;p[2]=a1.xy;p[3]=a1.zw;p[4]=a2.xy;p[5]=a2.zw;p[6]=a3.xy;p[7]=a3.zw;p[8]=a4.xy;p[9]=a4.zw;p[10]=a5.xy;p[11]=a5.zw;p[12]=a6.xy;p[13]=a6.zw;
+ float t=ts.x*sal;vec2 q=B(t),d=B(min(t+.006,1.))-B(max(t-.006,0.));vec2 n=normalize(vec2(-d.y,d.x)+1e-6);
+ float w=W*(.6+.8*sd.y);q+=n*ts.y*w/H*2.;
+ float pulso=.62+1.5*pow(max(0.,1.-abs(fract(t*.8-T*(.05+.07*sd.y)+sd.x)-.5)*5.),2.);
+ float b=smoothstep(0.,fin.x,t)*smoothstep(0.,fin.y,1.-t);
+ c=vec4(mix(vec3(.78,.36,.10),vec3(1.,.66,.33),sd.z),b*pulso*G);v=ts.y;gl_Position=vec4(q.x/A,q.y,0.,1.);}`;
+ const FS=`#version 300 es
+ precision mediump float;in float v;in vec4 c;uniform float suave;out vec4 o;void main(){float e=1.-v*v;e=mix(e,e*e*e,suave);o=vec4(c.rgb*c.a*e,1.);}`;
+ const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+ const U={};for(const k of['A','T','H','W','G','fin','suave','sal'])U[k]=gl.getUniformLocation(pr,k);
+ const ts=new Float32Array((SEG+1)*4);for(let i=0;i<=SEG;i++)ts.set([i/SEG,-1,i/SEG,1],i*4);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,ts,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ let sem=7;const rnd=()=>(sem=(sem*16807)%2147483647)/2147483647;for(let i=0;i<20;i++)rnd();
+ const S=Array.from({length:N},()=>({a:rnd()*2-1,b:rnd(),c:rnd(),d:rnd(),e:rnd()*2-1}));
+ const bs=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bs);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(S.flatMap(s=>[s.d,s.c,s.b])),gl.STATIC_DRAW);gl.enableVertexAttribArray(8);gl.vertexAttribPointer(8,3,gl.FLOAT,false,0,0);gl.vertexAttribDivisor(8,1);
+ const dat=new Float32Array(N*Q*2),bd=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bd);gl.bufferData(gl.ARRAY_BUFFER,dat,gl.DYNAMIC_DRAW);
+ for(let i=0;i<7;i++){gl.enableVertexAttribArray(1+i);gl.vertexAttribPointer(1+i,4,gl.FLOAT,false,Q*8,i*16);gl.vertexAttribDivisor(1+i,1)}
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+ let A=1,HH=1,F=[];
+ const bez=(o,h,e,u)=>[(1-u)*(1-u)*o[0]+2*u*(1-u)*(o[0]+h)+u*u*e[0],(1-u)*(1-u)*o[1]+2*u*(1-u)*o[1]+u*u*e[1]];
+ function formas(){const v=A<.9;F=[[],[],[],[],[]];
+  for(const s of S){const j=[...Array(Q).keys()],z=Math.sign(s.a)*Math.pow(Math.abs(s.a),.8);
+   {const o=v?[A*.62,-.42]:[A*.6,-.1],r=(1.3+1.7*s.c)*Math.max(1,A*.72),t=Math.PI+z*1.72,e=[o[0]+r*Math.cos(t),o[1]+r*Math.sin(t)],h=-(.25+.75*s.b)*Math.max(.7,A*.55);
+    F[0].push(j.flatMap(i=>i<=8?bez(o,h,e,1-i/8):[o[0]+[.15,.5,1.1,1.8,2.6][i-9],o[1]+s.e*.004]))}
+   {const o=v?[A*.05,-.42]:[A*.34,-.14],r=(.6+.7*s.c)*(v?.9:1.05),t=Math.PI+z*1.5,e=[o[0]+r*Math.cos(t)*1.1,o[1]+r*Math.sin(t)],h=-(.2+.4*s.b),e2=[A+.5,(s.e>0?s.e*1.5:s.e*1.9)];
+    F[1].push(j.flatMap(i=>i<6?bez(o,h,e,1-i/6):i===6?o:bez(o,.35+.5*s.d,e2,(i-6)/6)))}
+   {const p=[-A-.5,v?.1:.66],q=v?[A*.7,-.78]:[A*.78,-.52],dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy);
+    F[2].push(j.flatMap(i=>{const k=i/11,o=.17*Math.max(0,1-k)*s.a;return[p[0]+dx*k-dy/l*o,p[1]+dy*k+dx/l*o]}))}
+   {const c=[[-1.9,-.34],[-1.3,-.3],[-.7,-.16],[-.24,-.56],[.12,-.3],[.5,.66],[.78,.08],[.45,-.62],[.02,-.92],[-.36,-.72],[-.1,-.4],[.55,-.46],[1.3,-.5],[2.2,-.54]];
+    F[3].push(c.flatMap(k=>[k[0]*A+s.a*.014,k[1]*(v?.62:.92)-(v?.28:.02)+s.a*.02]))}
+   {const l=(.2+.38*s.b)*(v?.75:1),t=Math.PI/2-z*1.25;F[4].push(j.flatMap(i=>{const k=(i-1)/12,g=t-s.a*.35*k*k;return[s.a*.22+l*k*Math.cos(g)*1.25,l*k*Math.sin(g)]}))}}}
+ //        hero   abanico  haz    lazo   destello
+ const GAN=[.33,.34,.1,.021,.3],GLO=[.0065,.006,.0055,.0026,.008],FI=[[.03,.001],[.4,.12],[.001,.12],[.001,.001],[.001,.75]];
+ const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+ let tam='',ult=-1;
+ function medir(){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,movil?2:1.5),k=w+'x'+h;if(k===tam)return;tam=k;cv.width=w*d;cv.height=h*d;gl.viewport(0,0,cv.width,cv.height);A=w/h;HH=cv.height;formas();ult=-1}
+ const t0=performance.now();
+ function pinta(n){medir();const vh=innerHeight,c=scrollY;let e=0;const y=secs.map(s=>s.offsetTop);y[4]+=vh*.12;for(let i=0;i<4;i++)if(c>=y[i])e=i+sm(((c-y[i])/(y[i+1]-y[i])-.22)/.62);
+  const r=pan.getBoundingClientRect(),ox=((r.left+r.width/2)/cv.clientWidth*2-1)*A,oy=1-2*(r.top+14)/cv.clientHeight;
+  gl.clearColor(.043,.031,.02,1);gl.clear(gl.COLOR_BUFFER_BIT);if(e>=4&&oy>1.9)return;
+  const i=Math.min(3,Math.floor(e)),f=e-i,mez=a=>a[i]*(1-f)+a[i+1]*f;
+  if(e!==ult||e>3){ult=e;const a=F[i],b=F[i+1],dx=i===3?ox:0,dy=i===3?oy:0;for(let k=0;k<N;k++){const p=a[k],q=b[k],z=k*Q*2,g=sm(f*1.35-S[k].d*.35);for(let j=0;j<Q*2;j+=2){dat[z+j]=p[j]*(1-g)+(q[j]+dx)*g;dat[z+j+1]=p[j+1]*(1-g)+(q[j+1]+dy)*g}}gl.bindBuffer(gl.ARRAY_BUFFER,bd);gl.bufferSubData(gl.ARRAY_BUFFER,0,dat)}
+  const d=cv.width/cv.clientWidth,T=quieto?3:(n-t0)/1000;
+  gl.uniform1f(U.A,A);gl.uniform1f(U.H,HH);gl.uniform1f(U.T,T);gl.uniform1f(U.sal,quieto||e>.2?1:sm(.25+T/1.6));
+  gl.uniform2f(U.fin,FI[i][0]*(1-f)+FI[i+1][0]*f+1e-4,FI[i][1]*(1-f)+FI[i+1][1]*f+1e-4);
+  const pas=430/N;
+  gl.uniform1f(U.suave,1);gl.uniform1f(U.W,(movil?26:38)*d);gl.uniform1f(U.G,mez(GLO)*pas*3);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,(SEG+1)*2,Math.round(N/3));
+  gl.uniform1f(U.suave,0);gl.uniform1f(U.W,1.05*d);gl.uniform1f(U.G,mez(GAN)*pas);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,(SEG+1)*2,N)}
+ let ped=false;
+ const bucle=n=>{ped=false;inclina();pinta(n);if(!quieto&&!document.hidden)pide()};
+ const pide=()=>{if(!ped){ped=true;requestAnimationFrame(bucle)}};
+ document.addEventListener('visibilitychange',pide);addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);pide();
+}else{addEventListener('scroll',inclina,{passive:true});inclina()}
+ruta(false);
+}
+</script>
+</body>
+</html>
