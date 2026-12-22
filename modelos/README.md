@@ -65,5 +65,5 @@ Hace falta `pip install pandas numpy matplotlib xlrd openpyxl python-calamine zs
 - La validación usa datos ya revisados, no los que se veían en cada fecha.
 - Los modelos 21, 22 y 24 usan `yfinance`. Yahoo solo permite uso personal: lee sus condiciones. El 22 necesita, además, tu propio archivo de futuros del S&P 500 para repetir la prueba completa.
 - Para los modelos 51 a 55, ejecuta antes `python3 descargar.py`.
-- El Departamento de Trabajo, la EIA, Energinet o la OCDE limitan las peticiones. Si una fuente no responde, espera un rato.
+- El Departamento de Trabajo, la EIA, Energinet o la OCDE limitan las peticiones. Si una fuente no responde, espera un rato. La primera vez, los modelos 40 y 41 a 50 pueden tardar más de quince minutos.
 - Contenido educativo. No es asesoramiento.
