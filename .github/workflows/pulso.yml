@@ -24,7 +24,8 @@ jobs:
       - run: python -m pytest -q
 
   actualizar:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    # también con [actualizar] en el mensaje de un cambio
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[actualizar]'))
     runs-on: ubuntu-latest
     concurrency: actualizar
     permissions:
@@ -36,12 +37,12 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Comercio mundial
         id: comercio
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 13 18-28 * *'
+        if: github.event_name != 'schedule' || github.event.schedule == '17 13 18-28 * *'
         continue-on-error: true
         run: python -m pulso
       - name: Precios
         id: precios
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule != '17 13 18-28 * *'
+        if: github.event_name != 'schedule' || github.event.schedule != '17 13 18-28 * *'
         continue-on-error: true
         run: python -m pulso.precios
       - name: Guardar sellos y marcadores
