@@ -76,9 +76,9 @@ h1,.esc h2{font-weight:400;font-size:clamp(36px,4.6vw,62px);line-height:1.06;let
   <h2 data-d>Primero el número. Después, el dato.</h2>
   <p class="t">Cada estimación se guarda con fecha y hora, y ya no se toca. Cuando sale el dato oficial se anota si acertó o falló.</p>
   <dl class="sello">
-   <div><dt>Comercio mundial, octubre</dt><dd class="num">120,4</dd></div>
+   <div><dt>Comercio mundial de octubre, sellado</dt><dd class="num">120,4</dd></div>
    <div><dt>Rango del 80 %</dt><dd class="num">118,5 a 122,3</dd></div>
-   <div><dt>Septiembre, dato oficial</dt><dd class="num">119,7</dd></div>
+   <div><dt>Dato oficial, fuera del rango</dt><dd class="num">122,5</dd></div>
   </dl>
  </div>
 </section>
@@ -173,7 +173,7 @@ h3{font-weight:500;font-size:17px;letter-spacing:-.01em}
  <div class="cuer">
 
  <div role="tabpanel" id="v-resumen" aria-labelledby="t-resumen">
-  <dl class="kpi num"><div><dt>Modelos probados</dt><dd>41</dd></div><div><dt>Pasan las reglas</dt><dd>18</dd></div><div><dt>Números sellados</dt><dd id="ksel">2</dd></div><div><dt>Próximo dato</dt><dd id="prox">24 dic</dd></div></dl>
+  <dl class="kpi num"><div><dt>Modelos probados</dt><dd>41</dd></div><div><dt>Pasan las reglas</dt><dd>18</dd></div><div><dt>Números sellados</dt><dd id="ksel">2</dd></div><div><dt>Próximo dato</dt><dd id="prox">Enero</dd></div></dl>
   <div class="box avi"><p>¿Aguanta tu stop?<span>20 pips en EUR/USD con el informe de empleo de EE. UU.</span></p><strong class="num" id="avs">salta 51 de cada 100 veces</strong><button data-ir="stop">Probar el tuyo</button></div>
   <div class="dos">
    <div class="box"><h3>Cuánto error quita cada modelo</h3><p class="s">Error al cuadrado que se ahorra, en %, frente a usar solo la historia del dato. El mejor de cada zona, sin contar los casi mecánicos.</p>
@@ -181,7 +181,7 @@ h3{font-weight:500;font-size:17px;letter-spacing:-.01em}
    <div class="box"><h3>Lo último</h3><ul class="nov">
     <li>¿Aguanta tu stop? ya funciona<p class="s">Doce años de velas de un minuto y tres datos que pasan las reglas.</p></li>
     <li>Todo el código es público<p class="s">Los 41 modelos, la herramienta del stop y el panel de un activo.</p></li>
-    <li>Primeros dos sellos guardados<p class="s">Comercio mundial de octubre y noviembre. El primero se comprueba el 24 de diciembre.</p></li></ul></div>
+    <li>El primer sello ha fallado por poco<p class="s">Comercio mundial de octubre: el rango llegaba a 122,3 y el dato fue 122,5. El de noviembre sale en enero.</p></li></ul></div>
   </div>
   <div class="box"><h3>Proyectos</h3><div class="pro" id="pro"></div></div>
  </div>
@@ -258,11 +258,11 @@ h3{font-weight:500;font-size:17px;letter-spacing:-.01em}
   <div class="vt"><h3>Marcador</h3><p class="s">Aquí se ve si los números sellados aciertan. Cuenta la primera publicación del dato, aunque luego se revise.</p></div>
   <div class="mm">
   <div class="box"><table class="tb stack num"><thead><tr><th>Mes</th><th>Sellado</th><th>Rango del 80 %</th><th>Frente a un año antes</th><th>Dato oficial</th></tr></thead><tbody id="tsel">
-   <tr><td data-l="Mes">Octubre de 2026</td><td data-l="Sellado" style="color:var(--gold)">120,4</td><td data-l="Rango del 80 %">118,5 a 122,3</td><td data-l="En un año">+9,2 %</td><td data-l="Dato oficial"><span id="of">Sale el 24 de diciembre a las 12:00</span></td></tr>
+   <tr><td data-l="Mes">Octubre de 2026</td><td data-l="Sellado" style="color:var(--gold)">120,4</td><td data-l="Rango del 80 %">118,5 a 122,3</td><td data-l="En un año">+9,2 %</td><td data-l="Dato oficial"><span id="of">122,5. <span class="st no">Fuera del rango</span></span></td></tr>
    <tr><td data-l="Mes">Noviembre de 2026</td><td data-l="Sellado" style="color:var(--gold)">121,0</td><td data-l="Rango del 80 %">119,1 a 122,9</td><td data-l="En un año">+8,4 %</td><td data-l="Dato oficial">Pendiente</td></tr></tbody></table>
    <p class="s" style="margin-top:10px">Índice de volumen, 2021 = 100.</p></div>
   <div class="dos" style="margin:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
-   <div class="box"><h3 id="h1g">El comercio mundial está en máximos</h3><p class="s">Dato oficial desde 2022 y los dos meses estimados.</p><svg class="gr" id="g1" role="img" aria-label="Volumen del comercio mundial de 2022 a septiembre de 2026, de 103,3 a 119,7, con estimaciones de 120,4 y 121,0"></svg><p class="ley"><span><i style="background:#f5f0e7"></i>Oficial</span><span><i style="background:var(--gold)"></i>Estimado, con su rango</span></p></div>
+   <div class="box"><h3 id="h1g">El comercio mundial está en máximos</h3><p class="s">Dato oficial desde 2022 y los dos meses estimados.</p><svg class="gr" id="g1" role="img" aria-label="Volumen del comercio mundial desde 2022, con el dato oficial y los meses estimados"></svg><p class="ley"><span><i style="background:#f5f0e7"></i>Oficial</span><span><i style="background:var(--gold)"></i>Estimado, con su rango</span></p></div>
    <div class="box"><h3 id="h2g">En 2026 el modelo se pasa por arriba</h3><p class="s">Cambio en dos meses, en %. Fuera de muestra, con datos ya revisados.</p><svg class="gr" id="g2" role="img" aria-label="Cambio real en dos meses frente al estimado por el modelo desde 2024"></svg><p class="ley"><span><i style="background:#6d6354"></i>Lo que pasó</span><span><i style="background:var(--gold)"></i>Lo que decía el modelo</span></p></div>
   </div>
   <div class="box"><h3>Precios de fábrica y de importación</h3><p class="s" style="max-width:80ch">Cambio del mes en %. Es la estimación de hoy; se sella del 1 al 9 de cada mes, antes de que lo publique ningún país. Primer sello: enero.</p>
@@ -469,7 +469,7 @@ const lim=s=>String(s).replace(/[&<>"']/g,'');
 function estado(E){try{
  const c=E.comercio,p=E.precios;
  if(c){niv=c.nivel.map(Number);cam=c.cambio.map(q=>q.map(Number));SEL=c.sellos.map(s=>({mes:lim(s.mes),indice:+s.indice,rango:s.rango.map(Number),interanual:+s.interanual,dato:s.dato==null?null:+s.dato,dentro:s.dentro}));ULT=lim(c.ultimo);
-  $('#tsel').innerHTML=SEL.slice().sort((a,b)=>a.mes<b.mes?1:-1).map(s=>'<tr>'+celda('Mes',mes(s.mes))+celda('Sellado',es(s.indice),' style="color:var(--gold)"')+celda('Rango del 80 %',es(s.rango[0])+' a '+es(s.rango[1]))+celda('En un año',sg(s.interanual)+' %')+celda('Dato oficial',s.dato!=null?`<span>${es(s.dato)}. <span class="st ${s.dentro==='sí'?'si':'no'}">${s.dentro==='sí'?'Dentro del rango':'Fuera del rango'}</span></span>`:s.mes==='2026-10'?'Sale el 24 de diciembre a las 12:00':'Pendiente')+'</tr>').join('');
+  $('#tsel').innerHTML=SEL.slice().sort((a,b)=>a.mes<b.mes?1:-1).map(s=>'<tr>'+celda('Mes',mes(s.mes))+celda('Sellado',es(s.indice),' style="color:var(--gold)"')+celda('Rango del 80 %',es(s.rango[0])+' a '+es(s.rango[1]))+celda('En un año',sg(s.interanual)+' %')+celda('Dato oficial',s.dato!=null?`<span>${es(s.dato)}. <span class="st ${s.dentro==='sí'?'si':'no'}">${s.dentro==='sí'?'Dentro del rango':'Fuera del rango'}</span></span>`:'Pendiente')+'</tr>').join('');
   $('#h1g').textContent=niv.at(-1)>=Math.max(...niv)?'El comercio mundial está en máximos':'El comercio mundial, mes a mes';
   const u=cam.slice(-9),d=u.reduce((a,q)=>a+q[1]-q[0],0)/u.length;$('#h2g').textContent=d>.4?'En los últimos meses el modelo se pasa por arriba':d<-.4?'En los últimos meses el modelo se queda corto':'Lo que decía el modelo y lo que pasó';g1();g2()}
  if(p){$('#tpre').innerHTML=Object.values(p.series).map(s=>{const m=Object.keys(s.estimaciones)[0],e=m&&s.estimaciones[m];return '<tr>'+celda('Serie',lim(s.nombre))+celda('Último dato',`${mes(s.ultimo).split(' ')[0]}: ${sg(+s.cambio)} %`)+(e?celda('Estimación',`<span><span style="color:var(--gold)">${sg(+e.cambio)} %</span> en ${mes(m).split(' ')[0].toLowerCase()}${e.completo?'':', mes sin cerrar'}</span>`)+celda('Rango del 80 %',sg(+e.rango_80[0])+' a '+sg(+e.rango_80[1]))+celda('En un año',sg(+e.interanual)+' %'):celda('Estimación','Falta el tipo de cambio del mes')+celda('Rango del 80 %','')+celda('En un año',''))+'</tr>'}).join('');

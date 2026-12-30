@@ -42,16 +42,31 @@ def exportaciones():
     return leer_exportaciones(_bajar(OCDE))
 
 
+def _ediciones(html):
+    """Enlaces a las ediciones del World Trade Monitor que hay en una página."""
+    e = {}
+    for enlace, mes, anio in re.findall(r'href="([^"]*/world-trade-monitor/[^"]*?-([a-z]+)-(20\d\d))"', html):
+        if mes in MESES:
+            e[pd.Period(f"{anio}-{MESES.index(mes) + 1:02d}", "M")] = enlace if enlace.startswith("http") else CPB + enlace
+    return e
+
+
 def comercio(hoy=None, guardar=None):
-    """Busca la última edición publicada del World Trade Monitor, hacia atrás desde hoy. Con `guardar`, deja el Excel en esa ruta."""
+    """Última edición publicada del World Trade Monitor. Con `guardar`, deja el Excel en esa ruta.
+
+    El CPB no siempre llama igual a la página: se miran los enlaces de su portada y, además, la dirección habitual.
+    """
     m = pd.Period(hoy or pd.Timestamp.now(), "M")
-    for k in range(1, 7):
-        q = m - k
-        nombre = f"cpb-world-trade-monitor-{MESES[q.month - 1]}-{q.year}"
+    e = {m - k: f"{CPB}/en/world-trade-monitor/cpb-world-trade-monitor-{MESES[(m - k).month - 1]}-{(m - k).year}" for k in range(1, 7)}
+    try:
+        e.update(_ediciones(_bajar(f"{CPB}/en").decode("utf-8", "ignore")))
+    except urllib.error.URLError:
+        pass
+    for q in sorted(e, reverse=True):
         try:
-            html = _bajar(f"{CPB}/en/world-trade-monitor/{nombre}").decode("utf-8", "ignore")
-        except urllib.error.HTTPError as e:
-            if e.code == 404:
+            html = _bajar(e[q]).decode("utf-8", "ignore")
+        except urllib.error.HTTPError as x:
+            if x.code == 404:
                 continue
             raise
         enlace = re.search(r'href="([^"]+\.xlsx)"', html)

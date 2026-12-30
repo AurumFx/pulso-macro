@@ -78,3 +78,11 @@ def test_estado_para_la_web(tmp_path):
     assert estado.guardar("comercio", d, f) and not estado.guardar("comercio", d, f)
     s = json.loads(f.read_text())["comercio"]["sellos"]
     assert s[0]["dentro"] == "sí" and "dato" not in s[1]
+
+
+def test_encuentra_la_edicion_aunque_cambie_el_nombre():
+    from pulso import fuentes
+    html = ('<a href="/en/world-trade-monitor/cpb-wereldhandelsmonitor-october-2026">x</a>'
+            '<a href="/en/world-trade-monitor/cpb-world-trade-monitor-september-2026">y</a>')
+    e = fuentes._ediciones(html)
+    assert max(e) == pd.Period("2026-10", "M") and "wereldhandelsmonitor" in e[max(e)]

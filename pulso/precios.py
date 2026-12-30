@@ -95,19 +95,23 @@ class Mercado:
         return self.c[k]
 
     def divisas(self):
-        """Moneda local por dólar (BPI)."""
+        """Moneda local por dólar (BPI; si no responde, BCE)."""
         def f():
             import io
-            t = _bajar("https://stats.bis.org/api/v1/data/WS_XRU/M.XM+SE+CA+JP..A?startPeriod=1989-01&format=csv").text
-            p = pd.read_csv(io.StringIO(t)).pivot_table(index="TIME_PERIOD", columns="REF_AREA", values="OBS_VALUE")
-            p.index = pd.PeriodIndex(p.index, freq="M")
-            p = p.sort_index()
+            try:
+                t = _bajar("https://stats.bis.org/api/v1/data/WS_XRU/M.XM+SE+CA+JP..A?startPeriod=1989-01&format=csv").text
+                p = pd.read_csv(io.StringIO(t)).pivot_table(index="TIME_PERIOD", columns="REF_AREA", values="OBS_VALUE")
+                p.index = pd.PeriodIndex(p.index, freq="M")
+                p = p.sort_index()
+            except Exception as e:  # el BPI se cae a veces: entonces todo sale del BCE, que empieza en 1999
+                print(f"  aviso: el BPI no responde ({type(e).__name__}); divisas del BCE desde 1999")
+                p = pd.DataFrame(columns=["XM", "SE", "CA", "JP"], index=pd.PeriodIndex(["1998-12"], freq="M"), dtype=float)
             # el BPI puede tardar en publicar el último mes: se completa con los tipos de referencia del BCE
             t = _bajar(f"https://data-api.ecb.europa.eu/service/data/EXR/M.USD+SEK+CAD+JPY.EUR.SP00.A?startPeriod={p.index[-1]}&format=csvdata").text
             e = pd.read_csv(io.StringIO(t)).pivot_table(index="TIME_PERIOD", columns="CURRENCY", values="OBS_VALUE")
             e.index = pd.PeriodIndex(e.index, freq="M")
             e = pd.DataFrame({"XM": 1 / e.USD, "SE": e.SEK / e.USD, "CA": e.CAD / e.USD, "JP": e.JPY / e.USD})
-            return pd.concat([p, e[e.index > p.index[-1]]]).sort_index()
+            return pd.concat([p, e[e.index > p.index[-1]]]).sort_index().dropna(how="all")
         return self._una("fx", f)
 
     def brent(self):

@@ -74,3 +74,17 @@ def test_el_marcador_guarda_la_primera_publicacion(tmp_path):
     assert len(k) == 1 and k.dato[0] == 2.0
     y2[ult] *= 1.1
     assert P.anotar({"x": y2}, tmp_path / "s", tmp_path / "m.csv").dato[0] == 2.0
+
+
+def test_si_cae_el_bpi_las_divisas_salen_del_bce(monkeypatch):
+    class R:
+        text = "TIME_PERIOD,CURRENCY,OBS_VALUE\n" + "".join(f"{m},{c},{v}\n" for m in ("1999-01", "1999-02") for c, v in (("USD", 1.25), ("SEK", 10), ("CAD", 2), ("JPY", 125)))
+
+    def baja(url, cuerpo=None):
+        if "stats.bis.org" in url:
+            raise OSError("503")
+        return R()
+    monkeypatch.setattr(P, "_bajar", baja)
+    d = P.Mercado().divisas()
+    assert [str(i) for i in d.index] == ["1999-01", "1999-02"]
+    assert list(d.iloc[0][["XM", "SE", "CA", "JP"]]) == [0.8, 8.0, 1.6, 100.0]
