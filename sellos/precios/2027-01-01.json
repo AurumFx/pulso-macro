@@ -1,0 +1,126 @@
+{
+ "modelo": "precios de fábrica y de importación, cambio mensual en %",
+ "sellado_utc": "2027-01-01T15:53:47+00:00",
+ "estimaciones": {
+  "alemania": {
+   "2026-12": {
+    "cambio": 0.5,
+    "rango_80": [
+     -0.1,
+     1.3
+    ],
+    "sin_mercado": 0.4,
+    "interanual": 9.3,
+    "completo": true
+   }
+  },
+  "zona_euro": {
+   "2026-12": {
+    "cambio": 0.3,
+    "rango_80": [
+     -0.5,
+     1.4
+    ],
+    "sin_mercado": 0.4,
+    "interanual": 13.5,
+    "completo": true
+   }
+  },
+  "francia": {
+   "2026-12": {
+    "cambio": 0.8,
+    "rango_80": [
+     -0.1,
+     2.0
+    ],
+    "sin_mercado": 0.8,
+    "interanual": 8.4,
+    "completo": true
+   }
+  },
+  "italia": {
+   "2026-12": {
+    "cambio": -0.3,
+    "rango_80": [
+     -1.6,
+     1.6
+    ],
+    "sin_mercado": 0.1,
+    "interanual": 20.2,
+    "completo": true
+   }
+  },
+  "espana": {
+   "2026-12": {
+    "cambio": -0.3,
+    "rango_80": [
+     -1.6,
+     1.7
+    ],
+    "sin_mercado": 0.1,
+    "interanual": 19.4,
+    "completo": true
+   }
+  },
+  "paises_bajos": {
+   "2026-12": {
+    "cambio": -0.6,
+    "rango_80": [
+     -1.6,
+     0.8
+    ],
+    "sin_mercado": -0.1,
+    "interanual": 11.2,
+    "completo": true
+   }
+  },
+  "suecia": {
+   "2026-12": {
+    "cambio": -0.6,
+    "rango_80": [
+     -1.5,
+     0.8
+    ],
+    "sin_mercado": 0.6,
+    "interanual": 12.1,
+    "completo": true
+   }
+  },
+  "alemania_importacion": {
+   "2026-12": {
+    "cambio": 0.2,
+    "rango_80": [
+     -0.4,
+     1.0
+    ],
+    "sin_mercado": -0.6,
+    "interanual": 11.6,
+    "completo": true
+   }
+  },
+  "canada": {
+   "2026-12": {
+    "cambio": -1.0,
+    "rango_80": [
+     -1.7,
+     0.0
+    ],
+    "sin_mercado": -1.3,
+    "interanual": 8.4,
+    "completo": true
+   }
+  },
+  "japon": {
+   "2026-12": {
+    "cambio": 0.1,
+    "rango_80": [
+     -0.2,
+     0.6
+    ],
+    "sin_mercado": 0.4,
+    "interanual": 7.7,
+    "completo": true
+   }
+  }
+ }
+}
